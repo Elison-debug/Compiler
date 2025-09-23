@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="lang.ParseTests" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-09-23T12:15:45" hostname="G14-DAWN" time="0.025">
+<testsuite name="lang.ParseTests" tests="5" skipped="0" failures="0" errors="0" timestamp="2025-09-23T12:23:04" hostname="G14-DAWN" time="0.028">
   <properties/>
-  <testcase name="minis_all" classname="lang.ParseTests" time="0.025"/>
+  <testcase name="numeral" classname="lang.ParseTests" time="0.02"/>
+  <testcase name="error1" classname="lang.ParseTests" time="0.0"/>
+  <testcase name="error2" classname="lang.ParseTests" time="0.005"/>
+  <testcase name="minis_all" classname="lang.ParseTests" time="0.0"/>
+  <testcase name="minis_short" classname="lang.ParseTests" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
