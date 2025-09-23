@@ -12,7 +12,7 @@ public class ParseTests {
     /** Directory where the test input files are stored. */
     private static final File TEST_DIRECTORY = new File("testfiles");
 
-    @Test public void myexample() {
-        Util.testSyntaxError(TEST_DIRECTORY, "minis_all.in");
+    @Test public void minis_all() {
+        Util.testValidSyntax(TEST_DIRECTORY, "minis_all.in");
     }
 }
