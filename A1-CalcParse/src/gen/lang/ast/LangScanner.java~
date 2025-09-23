@@ -95,11 +95,11 @@ public final class LangScanner extends beaver.Scanner {
   private static final int [] ZZ_ACTION = zzUnpackAction();
 
   private static final String ZZ_ACTION_PACKED_0 =
-    "\1\0\1\1\1\2\1\3\1\1\1\4\4\5\2\0"+
-    "\1\5\1\6\1\5\1\7\1\10\1\11";
+    "\1\0\1\1\1\2\1\3\1\4\1\5\4\6\1\0"+
+    "\1\6\1\7\1\6\1\4\1\10\1\11";
 
   private static int [] zzUnpackAction() {
-    int [] result = new int[18];
+    int [] result = new int[17];
     int offset = 0;
     offset = zzUnpackAction(ZZ_ACTION_PACKED_0, offset, result);
     return result;
@@ -125,11 +125,11 @@ public final class LangScanner extends beaver.Scanner {
 
   private static final String ZZ_ROWMAP_PACKED_0 =
     "\0\0\0\15\0\15\0\15\0\32\0\15\0\47\0\64"+
-    "\0\101\0\116\0\133\0\32\0\150\0\47\0\165\0\133"+
-    "\0\47\0\47";
+    "\0\101\0\116\0\133\0\150\0\47\0\165\0\133\0\47"+
+    "\0\47";
 
   private static int [] zzUnpackRowMap() {
-    int [] result = new int[18];
+    int [] result = new int[17];
     int offset = 0;
     offset = zzUnpackRowMap(ZZ_ROWMAP_PACKED_0, offset, result);
     return result;
@@ -153,10 +153,10 @@ public final class LangScanner extends beaver.Scanner {
 
   private static final String ZZ_TRANS_PACKED_0 =
     "\1\2\1\3\1\4\1\2\1\5\1\6\2\7\1\10"+
-    "\1\11\1\12\2\7\20\0\1\13\1\14\16\0\7\7"+
-    "\6\0\5\7\1\15\1\7\6\0\5\7\1\16\1\7"+
-    "\6\0\2\7\1\17\4\7\4\0\1\20\16\0\1\7"+
-    "\1\21\5\7\6\0\6\7\1\22";
+    "\1\11\1\12\2\7\20\0\1\13\1\5\16\0\7\7"+
+    "\6\0\5\7\1\14\1\7\6\0\5\7\1\15\1\7"+
+    "\6\0\2\7\1\16\4\7\4\0\1\17\16\0\1\7"+
+    "\1\20\5\7\6\0\6\7\1\21";
 
   private static int [] zzUnpackTrans() {
     int [] result = new int[130];
@@ -202,10 +202,10 @@ public final class LangScanner extends beaver.Scanner {
   private static final int [] ZZ_ATTRIBUTE = zzUnpackAttribute();
 
   private static final String ZZ_ATTRIBUTE_PACKED_0 =
-    "\1\0\3\11\1\1\1\11\4\1\2\0\6\1";
+    "\1\0\3\11\1\1\1\11\4\1\1\0\6\1";
 
   private static int [] zzUnpackAttribute() {
-    int [] result = new int[18];
+    int [] result = new int[17];
     int offset = 0;
     offset = zzUnpackAttribute(ZZ_ATTRIBUTE_PACKED_0, offset, result);
     return result;
@@ -698,22 +698,22 @@ public final class LangScanner extends beaver.Scanner {
             // fall through
           case 12: break;
           case 4:
-            { return sym(Terminals.ASSIGN);
+            { return sym(Terminals.NUMERAL);
             }
             // fall through
           case 13: break;
           case 5:
-            { return sym(Terminals.ID);
+            { return sym(Terminals.ASSIGN);
             }
             // fall through
           case 14: break;
           case 6:
-            { return sym(Terminals.IN);
+            { return sym(Terminals.ID);
             }
             // fall through
           case 15: break;
           case 7:
-            { return sym(Terminals.NUMERAL);
+            { return sym(Terminals.IN);
             }
             // fall through
           case 16: break;

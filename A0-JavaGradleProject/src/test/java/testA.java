@@ -1,7 +1,5 @@
-package p;
 
 import org.junit.*;
-
 import p.A;
 
 import static org.junit.Assert.*;
