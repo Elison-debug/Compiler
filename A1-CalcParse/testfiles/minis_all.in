@@ -1,0 +1,5 @@
+for i = 0 until 3 do
+  if not i then
+    x = 1
+  fi
+od
