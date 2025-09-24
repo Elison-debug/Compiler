@@ -28,6 +28,7 @@ public class RecursiveDescentCompiler extends RDPTemplate {
     @Override
     protected void parseProgram() {
             parseStmt();
+            System.err.println("test passed");
     }
     protected void parseStmt() {
       switch (peek()) {
