@@ -22,11 +22,11 @@ public class LangParser extends beaver.Parser {
     public static final short OD = 1;
     public static final short FI = 2;
     public static final short ID = 3;
-    public static final short NUMERAL = 4;
-    public static final short NOT = 5;
-    public static final short UNTIL = 6;
-    public static final short THEN = 7;
-    public static final short DO = 8;
+    public static final short NOT = 4;
+    public static final short NUMERAL = 5;
+    public static final short THEN = 6;
+    public static final short DO = 7;
+    public static final short UNTIL = 8;
     public static final short FOR = 9;
     public static final short IF = 10;
     public static final short ASSIGN = 11;
@@ -36,11 +36,11 @@ public class LangParser extends beaver.Parser {
         "OD",
         "FI",
         "ID",
-        "NUMERAL",
         "NOT",
-        "UNTIL",
+        "NUMERAL",
         "THEN",
         "DO",
+        "UNTIL",
         "FOR",
         "IF",
         "ASSIGN",
@@ -48,16 +48,16 @@ public class LangParser extends beaver.Parser {
   }
 
   private final Action[] actions = {
-    Action.RETURN, // [0] stmt =  assignment (default action: return symbol 1)
+    Action.RETURN, // [0] stmt =  ifStmt (default action: return symbol 1)
     Action.RETURN, // [1] program =  stmt (default action: return symbol 1)
-    Action.RETURN, // [2] expr =  ID (default action: return symbol 1)
-    new Action() { // [3] GOAL =  program EOF
+    new Action() { // [2] GOAL =  program EOF
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Symbol program = _symbols[offset + 1];
         final Symbol sym2 = _symbols[offset + 2];
         return program;
       }
     },
+    Action.RETURN, // [3] expr =  NUMERAL (default action: return symbol 1)
     RETURN3, // [4] assignment =  ID ASSIGN expr (default action: return symbol 3)
     RETURN2, // [5] expr =  NOT expr (default action: return symbol 2)
     RETURN5, // [6] ifStmt =  IF expr THEN stmt FI (default action: return symbol 5)
@@ -85,13 +85,13 @@ public class LangParser extends beaver.Parser {
         }
       };
   static final ParsingTables PARSING_TABLES = new ParsingTables(
-    "U9ojLJbImq0Gx1MMBI4ROynz18G4n2I4LC43U00fFo2J2Va3$887y01I7i07oF21CQ9tjHA" +
-    "2tV5HnKorFJKxrTloRik0EaU05ZfOmoPs4AA69TInWGZBfceWoWQ8JRt7BZ8JS2F12fgUVj" +
-    "lJWyoJVIqsZrN$lAGdc#XqQr5$Lz0ZyQmByvz2VwpJq$$GwTOyhv$GvrM4f7$Blo#s1JqZd" +
-    "Pu5YNzNu9TqxWlx3dNodZNBZ7a7MzorpJDEoahVLLkR#w0GP4wGfuRGrtTxzbxvUV1FyvAU" +
-    "2ezrs$JvncmzltWIQNusptmwApCyhxAMz7kuSyu5zKZyaS0ZwLJJzkNdGG$cjvgOJkwQG#A" +
-    "OE2KkY4lYYhWcReXRuewu9nw8H#A9U2PUY5VYZUYJaczKrI78guw84#AiPpsHSkCq5$HUr5" +
-    "Km#lPxu5ktQsDY#AStIlEdh1Sz$Qo2a#UBY8vKzAQYSnLTglzNj9i3UZQaNsDqlm7iG9a7");
+    "U9ojb3zEmr0Cnh#Na2QXXLBAlm8T6DdOM1YHOEK6782LWObUW1imSGOEmCeDMDcu0BIbmED" +
+    "pb8HKjKKZiFLhBCkr$PxZ0Eu48Thee8jrzB20114sa2B68gs6M7w8WFPEvWMQqAMbktqcYl" +
+    "#hNZnMi8Jb6la$ZJwDF5Yj5#y$H6TjhEbfh7W$4QrHzrrqrkOSVqJcMCYctW#s3BzLToogn" +
+    "6yRUQn#TlLmFnBblrgbfdm7fPSsUq9fTJYftERScruLX8OVS0WqVytua6UA$Y6$bSSyr#zr" +
+    "kRKnai8sybZnVpZlL9xA$SiSIpin#b5gpbjtoXzRUOn#d16VvUTlVu1iTl8rQMLl8R173iW" +
+    "HEILdv9nSa4joHMx8BRaZz#I1F98dyanU23VNHOHV3DSZ##IG70$odRXcOGtAQyL#ovz39M" +
+    "wKFoSLtxYmMQ9HiVl69iyd2NVISJSTDpJWNJbkg6npm3kBkBSfkjyl3vaa");
 
   public LangParser() {
     super(PARSING_TABLES);

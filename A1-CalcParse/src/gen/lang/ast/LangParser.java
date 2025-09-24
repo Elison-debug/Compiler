@@ -23,8 +23,8 @@ public class LangParser extends beaver.Parser {
     public static final short IN = 2;
     public static final short END = 3;
     public static final short ID = 4;
-    public static final short LET = 5;
-    public static final short NUMERAL = 6;
+    public static final short NUMERAL = 5;
+    public static final short LET = 6;
     public static final short ASSIGN = 7;
 
     public static final String[] NAMES = {
@@ -33,17 +33,17 @@ public class LangParser extends beaver.Parser {
         "IN",
         "END",
         "ID",
-        "LET",
         "NUMERAL",
+        "LET",
         "ASSIGN",
     };
   }
 
   private final Action[] actions = {
     Action.RETURN, // [0] id =  ID (default action: return symbol 1)
-    Action.RETURN, // [1] numeral =  NUMERAL (default action: return symbol 1)
-    Action.RETURN, // [2] factor =  numeral (default action: return symbol 1)
-    Action.RETURN, // [3] program =  exp (default action: return symbol 1)
+    Action.RETURN, // [1] program =  exp (default action: return symbol 1)
+    Action.RETURN, // [2] numeral =  NUMERAL (default action: return symbol 1)
+    Action.RETURN, // [3] factor =  id (default action: return symbol 1)
     Action.RETURN, // [4] exp =  factor (default action: return symbol 1)
     new Action() { // [5] GOAL =  program EOF
       public Symbol reduce(Symbol[] _symbols, int offset) {
@@ -67,12 +67,12 @@ public class LangParser extends beaver.Parser {
         }
       };
   static final ParsingTables PARSING_TABLES = new ParsingTables(
-    "U9oDaxjImq0CHU$QUP1WyW1$04D5IKa97VHyG0e#W8ucCqv7Iy6$yaXWEMlPExR3E4Xpndj" +
-    "NaYslR4blIZHGgcEDDTHS4r#PIcFnOwxQaZBpI1ED$Bkc$jky3lkTifYnG7VZM$EeEt6TnE" +
-    "hJKi$KDkitclyw4FyqZnkPbdtvnAMpHls7ELb3ZUWhT3Rbl2H7RLgTrhYjsHd4p8ntckt5W" +
-    "uuPbUx6#tMZEdJWMsRzDhGEnJltH$NcEqZtwxdc6$joTcMF2b#1SZY7IxY2QxY1ExY71rZ1" +
-    "8pp1CwpX1LutDefbmKqBUzosNlz5U7PXFLtKUwnl6#jS$xSmSyTPEqxRCKd7H1qpJRZQdpF" +
-    "$1MME718=");
+    "U9oDahjE0p4GHQzt4nOs8G6IWZ8bwIXJWaJ91y0VKD3J896EbYB$oYC9vlY1iRK2CgCZxtW" +
+    "UzivOqagLUcfrgBxsjA#HZI8lV7ng47q7Ec9d6rHHx2ReRxQ6ARkshsewyUkWARvAyIVHTl" +
+    "TBOZzKohWqxNlGh5wHpzyS5mbTlpJ9whq59IhSozsizL66t3fsg$7sjs$e#vVvTx9JDjCO$" +
+    "HlVoq$pDlUpzYVU5aBdIxjRhyp7MyHt$51dTgp7Ebs6bxFn$oJtQdGACpY3SrZ01Lp1DTp0" +
+    "BTp1FJp08pp3opACOlv4qRz0rkxSV8#yDgwNsTvKkukRkM4YXcuR#csOa6565MlD31gDlm0" +
+    "4yXmJ");
 
   public LangParser() {
     super(PARSING_TABLES);
