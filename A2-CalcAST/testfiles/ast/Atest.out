@@ -1,13 +1,12 @@
 Program
-  Ask
-    Opt
-      Ask
-        Opt
-          Ask
-            Opt
-              Let
-                List
-                  Binding
-                    IdDecl ID="r"
-                    Numeral NUMERAL="3.14"
-                IdUse ID="r"
+  Let
+    List
+      Binding
+        IdDecl ID="radius"
+        Numeral NUMERAL="5.0"
+    Let
+      List
+        Binding
+          IdDecl ID="PI"
+          Numeral NUMERAL="3.14"
+      Numeral NUMERAL="2.0"
