@@ -37,35 +37,37 @@ INT = [0-9]+
 
 // token definitions
 /* keywords */
-"int"           { return sym(sym.KW_INT);    }
-"if"            { return sym(sym.KW_IF);     }
-"else"          { return sym(sym.KW_ELSE);   }
-"while"         { return sym(sym.KW_WHILE);  }
-"return"        { return sym(sym.KW_RETURN); }
+"int"           { return sym(Terminals.KW_INT);    }
+"if"            { return sym(Terminals.KW_IF);     }
+"else"          { return sym(Terminals.KW_ELSE);   }
+"while"         { return sym(Terminals.KW_WHILE);  }
+"return"        { return sym(Terminals.KW_RETURN); }
 
 /* comparison expressions */
-"=="            { return sym(sym.EQ); }
-"!="            { return sym(sym.NE); }
-"<="            { return sym(sym.LE); }
-">="            { return sym(sym.GE); }
+"=="            { return sym(Terminals.EQ); }
+"!="            { return sym(Terminals.NE); }
+"<="            { return sym(Terminals.LE); }
+">="            { return sym(Terminals.GE); }
+"<"             { return sym(Terminals.LT); }
+">"             { return sym(Terminals.GT); }
 
 /* single-char tokens */
-"("             { return sym(sym.LPAREN); }
-")"             { return sym(sym.RPAREN); }
-"{"             { return sym(sym.LBRACE); }
-"}"             { return sym(sym.RBRACE); }
-";"             { return sym(sym.SEMI);   }
-","             { return sym(sym.COMMA);  }
-"="             { return sym(sym.ASSIGN); }
+"("             { return sym(Terminals.LPAREN); }
+")"             { return sym(Terminals.RPAREN); }
+"{"             { return sym(Terminals.LBRACE); }
+"}"             { return sym(Terminals.RBRACE); }
+";"             { return sym(Terminals.SEMI);   }
+","             { return sym(Terminals.COMMA);  }
+"="             { return sym(Terminals.ASSIGN); }
 
-"+"             { return sym(sym.PLUS);  }
-"-"             { return sym(sym.MINUS); }
-"*"             { return sym(sym.STAR);  }
-"/"             { return sym(sym.SLASH); }
-"%"             { return sym(sym.MOD);   }
+/* common binary arithmetic */
+"+"             { return sym(Terminals.PLUS);  }
+"-"             { return sym(Terminals.MINUS); }
+"*"             { return sym(Terminals.STAR);  }
+"/"             { return sym(Terminals.SLASH); }
+"%"             { return sym(Terminals.MOD);   }
 
-"<"             { return sym(sym.LT); }
-">"             { return sym(sym.GT); }
+
 
 /* literals & identifiers */
 {ID}          { return sym(Terminals.ID);  }

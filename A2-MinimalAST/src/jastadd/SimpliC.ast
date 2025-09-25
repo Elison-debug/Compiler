@@ -8,7 +8,8 @@
 Program ::= Function*;
 
 Function::= IdDecl Param Block;
-Block ::= ;
+Block ::= Stmt*;
+Stmt ::= ; 
 
 
 /*** declarations ***/

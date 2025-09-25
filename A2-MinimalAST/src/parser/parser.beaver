@@ -9,10 +9,62 @@
     }
 :};
 
-%terminals ID;
-
-%typeof program = "Program";
+%terminals
+  // single-char tokens
+  LPAREN , RPAREN , LBRACE , RBRACE , SEMI , COMMA ,
+  ASSIGN ,
+  // operater
+  PLUS , MINUS , STAR , SLASH , MOD ,
+  EQ , NE , LT , LE , GT , GE ,
+  // keywords 
+  KW_INT , KW_IF , KW_ELSE , KW_WHILE , KW_RETURN ,
+  // literals & identifiers
+  ID ,INT
+;
+%typeof program       = "Program";
+%typeof function_list = "List";
+%typeof function      = "Function";
+%typeof block         = "Block";
+%typeof stmt_list     = "List";
+%typeof stmt          = "Stmt";
+%typeof param         = "Param";
+%typeof id_use        = "IdUse";
+%typeof id_decl       = "IdDecl";
 
 %goal program;
 
-program = ID.id {: return new Program(id); :} ;
+program = function_list.a {: return new Program(a); :} ;
+
+function_list =
+      function.a   {: return new List().add(a); :}
+    | function_list.a function.b {: return a.add(b); :}
+    ;
+
+function =
+  KW_INT id_decl.a LPAREN param.b RPAREN block.c
+  {:
+     return new Function(a, b, c);
+  :}
+;
+
+param =
+  KW_INT id_decl.a
+  {:
+     return new Param(a);
+  :}
+;
+
+block     = LBRACE stmt_list.ss RBRACE {: return new Block(ss); :} ;
+
+stmt_list =
+    /* empty */                      {: return new List(); :}
+  | stmt.s                           {: return new List().add(s); :}
+  | stmt_list.ss stmt.s              {: return ss.add(s); :}
+;
+
+stmt =
+    SEMI {: return new Stmt(); :}
+;
+
+id_use  = ID.id {: return new  IdUse(id); :} ;
+id_decl = ID.id {: return new IdDecl(id); :} ;
