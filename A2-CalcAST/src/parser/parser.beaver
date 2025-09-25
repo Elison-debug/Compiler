@@ -57,7 +57,7 @@ binding_list =
 
 binding = id_decl.a ASSIGN exp.b {: return new Binding(a, b); :} ;
 
-numeral = NUMERAL.num {: return new Numeral(num); :} ;
+numeral = NUMERAL.num {: System.out.println("Hello\n");return new Numeral(num); :} ;
 
 id_use = ID.id {: return new IdUse(id); :} ;
 

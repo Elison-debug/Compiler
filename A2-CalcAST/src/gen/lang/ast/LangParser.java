@@ -58,7 +58,7 @@ public class LangParser extends beaver.Parser {
     new Action() { // [2] numeral =  NUMERAL
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Symbol num = _symbols[offset + 1];
-        return new Numeral(num);
+        System.out.println("Hello\n");return new Numeral(num);
       }
     },
     Action.RETURN, // [3] factor =  id_use (default action: return symbol 1)
@@ -127,14 +127,18 @@ public class LangParser extends beaver.Parser {
         return new Ask(new Opt(a));
       }
     },
-    RETURN5, // [13] let =  LET binding_list IN exp END (default action: return symbol 5)
+    new Action() { // [13] let =  LET binding_list IN exp END
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Symbol LET = _symbols[offset + 1];
+        final List a = (List) _symbols[offset + 2].value;
+        final Symbol IN = _symbols[offset + 3];
+        final Expr b = (Expr) _symbols[offset + 4].value;
+        final Symbol END = _symbols[offset + 5];
+        return new Let(a, b);
+      }
+    },
   };
 
-      static final Action RETURN5 = new Action() {
-        public Symbol reduce(Symbol[] _symbols, int offset) {
-          return _symbols[offset + 5];
-        }
-      };
   static final ParsingTables PARSING_TABLES = new ParsingTables(
     "U9obL3jImp0GVMl7X12I498GlgcegAYWeQIWP8OPQWx00UX8mG6OuH0SW89Bq7C03f3X5$w" +
     "8Pyc9xB4qnB0xBv6VrglrQdS1EKG93JGn1o32D09q#1HB3LEee8eGPSng1keUCoebYSKYBQ" +
