@@ -134,7 +134,7 @@ public class LangParser extends beaver.Parser {
         final Symbol IN = _symbols[offset + 3];
         final Expr b = (Expr) _symbols[offset + 4].value;
         final Symbol END = _symbols[offset + 5];
-        new Let(a, b);
+        return new Let(a, b);
       }
     },
   };
