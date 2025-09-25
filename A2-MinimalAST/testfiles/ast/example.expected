@@ -1,1 +1,18 @@
-Program ID="x"
+Program
+  List
+    Function
+      IdDecl ID="a"
+      Param
+        IdDecl ID="a"
+      Block
+        List
+          Stmt
+          Stmt
+    Function
+      IdDecl ID="b"
+      Param
+        IdDecl ID="a"
+      Block
+        List
+          Stmt
+          Stmt
