@@ -7,18 +7,10 @@
 
 Program ::= Function*;
 
-Function::= IdDecl Block;
+Function::= IdDecl Param Block;
+Block ::= ;
+
 
 /*** declarations ***/
 IdDecl ::= <ID:String>;
-
-
-Mul : Expr ::= Left:Expr Right:Expr;
-Numeral : Expr ::= <NUMERAL>;
-IdUse : Expr ::= <ID>;
-
-Let : Expr ::= Binding* Expr;
-Binding ::= IdDecl Expr;
-IdDecl ::= <ID>;
-
-Ask : Expr ::= [Default:Expr];
+Param  ::= IdDecl;
