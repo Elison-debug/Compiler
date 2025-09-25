@@ -101,7 +101,7 @@ public class LangParser extends beaver.Parser {
         return a.add(b);
       }
     },
-    new Action() { // [10] exp =  exp MUL exp
+    new Action() { // [10] exp =  exp MUL factor
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Expr a = (Expr) _symbols[offset + 1].value;
         final Symbol MUL = _symbols[offset + 2];
@@ -140,14 +140,14 @@ public class LangParser extends beaver.Parser {
   };
 
   static final ParsingTables PARSING_TABLES = new ParsingTables(
-    "U9orb3jE0p4GXl$PpH82X12I49wfgAYeeA6ae4H2ekO0782E51m0YKDm00ekGSy1E4049E6" +
-    "D#MtlPZTQMsI56ElRn#$PiNViCI37AA66EXO0H9X6W1RVj5KnXGfcCOSGPQD0FM96PIpsMD" +
-    "OUwZjjiRvYzA#qnVggqJ$J5kjhEJrhyt2Qrt#ncB$wuANXy7zFsqXiKd$pn7#rv4pFVycXj" +
-    "prnNjmwroinkrw$w6fe#NESWHgWeQ#yPytcR3qNN#iR#M5Ldr7w3lqvRMFwKzeWNDK6ccRd" +
-    "bJaxlfbzg7TfbHckSH$NuxtPCjaM$a78Vugo7l#XZzM5AATv$L7S7y5a$hfYKV74vpmH5j1" +
-    "zSNpp7#N1hjSakcy#XUBuycPoDgubEagkSNKKX#vTbym#0JfTsCmO7JmdWKsoJVR80JaY9#" +
-    "IKd94BSacko3Mv8RVaZjoJ1z8ZFAs4fxBm998EsIAxP9ySTctfo3d7Ta7h#VhY$c7o37kIT" +
-    "k9dZeCTttVQBr$PXKnNbh36X4$26XDMiR3Y0jQzyDmLrdN0Uq2$a3CBsHUn4YEqVm3xN8gp");
+    "U9obL3jImp0GVMl7X12I498GlgcegAYWeQIWP8OPQWx00UX8mG6OuH0SW89Bq7C03f3X5$w" +
+    "8Pyc9xB4qnB0xBv6VrglrQdS1EKG93JGn1o32D09q#1HB3LEee8eGPSng1keUCoebYSKYBQ" +
+    "2#hQRUN59VLbFyilgqck9NCdnQwd2Artw#cBtwu4$BOVzkTKosoRzv$ByQv2IEVy71Tpr#N" +
+    "jmyxsiavhv#uTNGuDz#dgrc$9YShURyn$nQ$bZrX1QHvn#jPlW7gn3UQWjjNNbbHiSdNOTL" +
+    "LcYD6MwmZfj9RNPqjeLV4FAR8cl1FIUlw$xFVAOlH3d5Qu$YzWWciuyx5XMFVyQ9i03ly#E" +
+    "BVvm7Sr#JyBvu2ldnvKtdBCkDU9HSvyPU7BptNb9r0lJwC9dHF3WdWNLYazWXzeW3ueWu9a" +
+    "w8C#ASk20kYIlYchWXReaxOa1mMWcdhd0IIO$O8BQ9NMA$Rrf7Jdcs2vI1Ro$P7uxMC9Eqb" +
+    "wnv3hPyxyLs#Suk97LsbR37X2jXbmcxMDXn0VjUE7U5VHtmFw1ToCX2xaNinGZT7$eRZe0=");
 
   public LangParser() {
     super(PARSING_TABLES);
