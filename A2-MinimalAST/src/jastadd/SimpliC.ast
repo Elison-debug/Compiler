@@ -1,0 +1,24 @@
+//semantic unit of simplic:
+//program
+//Function
+//Block
+//Stmt(assign,return,Function call statements,if,while,var declarations)
+//Expr(Binary arithmetic expressions, function calls, comparison,unary minus)
+
+Program ::= Function*;
+
+Function::= IdDecl Block;
+
+/*** declarations ***/
+IdDecl ::= <ID:String>;
+
+
+Mul : Expr ::= Left:Expr Right:Expr;
+Numeral : Expr ::= <NUMERAL>;
+IdUse : Expr ::= <ID>;
+
+Let : Expr ::= Binding* Expr;
+Binding ::= IdDecl Expr;
+IdDecl ::= <ID>;
+
+Ask : Expr ::= [Default:Expr];
