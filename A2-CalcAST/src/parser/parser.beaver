@@ -42,8 +42,8 @@ factor =
     | id_use
     ;
 
-let = LET binding_list.a IN exp.b END {: return new Let(a, b); :} ;
-
+//let = LET binding_list.a IN exp.b END {: return new Let(a, b); :} ;
+let = LET binding_list.a IN exp.b END {:  new Let(a, b); :} ;
 ask =
     ASK USER {: return new Ask(new Opt()); :}
     | ASK USER LBRACKET exp.a RBRACKET {: return new Ask(new Opt(a)); :}
