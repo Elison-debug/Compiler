@@ -50,7 +50,7 @@ ask =
     ;
 
 binding_list =
-     binding.a {: return new List().add(a); :}
+    binding.a {: return new List().add(a); :}
     | binding_list.a binding.b {: return a.add(b); :}
     ;
 
