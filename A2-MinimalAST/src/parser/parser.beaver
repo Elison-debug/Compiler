@@ -89,7 +89,7 @@ vardecl_opt =
 expr = primary;
 
 primary =
-  numeral.a       {: return new Numeral(a); :}
+  NUMERAL.a       {: return new Numeral(a); :}
   | id_use.a      {: return new IdUse(a)  ; :}
 ;
 

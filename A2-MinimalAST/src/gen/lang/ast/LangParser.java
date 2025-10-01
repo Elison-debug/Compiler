@@ -176,26 +176,20 @@ public class LangParser extends beaver.Parser {
         return new Opt();
       }
     },
-    new Action() { // [15] primary =  numeral
-      public Symbol reduce(Symbol[] _symbols, int offset) {
-        final Symbol a = _symbols[offset + 1];
-        return new Numeral(a);
-      }
-    },
-    new Action() { // [16] primary =  id_use
+    new Action() { // [15] primary =  id_use
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final IdUse a = (IdUse) _symbols[offset + 1].value;
         return new IdUse(a)  ;
       }
     },
-    Action.RETURN, // [17] expr =  primary (default action: return symbol 1)
-    new Action() { // [18] numeral =  NUMERAL
+    Action.RETURN, // [16] expr =  primary (default action: return symbol 1)
+    new Action() { // [17] primary =  NUMERAL
       public Symbol reduce(Symbol[] _symbols, int offset) {
-        final Symbol num = _symbols[offset + 1];
-        return new Numeral(num);
+        final Symbol a = _symbols[offset + 1];
+        return new Numeral(a);
       }
     },
-    new Action() { // [19] stmt =  id_use ASSIGN expr SEMI
+    new Action() { // [18] stmt =  id_use ASSIGN expr SEMI
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final IdUse a = (IdUse) _symbols[offset + 1].value;
         final Symbol ASSIGN = _symbols[offset + 2];
@@ -204,7 +198,7 @@ public class LangParser extends beaver.Parser {
         return new Assign(a,b);
       }
     },
-    new Action() { // [20] stmt =  KW_INT id_decl vardecl_opt SEMI
+    new Action() { // [19] stmt =  KW_INT id_decl vardecl_opt SEMI
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Symbol KW_INT = _symbols[offset + 1];
         final IdDecl a = (IdDecl) _symbols[offset + 2].value;
@@ -213,7 +207,7 @@ public class LangParser extends beaver.Parser {
         return new VarDecl(a,b);
       }
     },
-    new Action() { // [21] vardecl_opt =  ASSIGN expr
+    new Action() { // [20] vardecl_opt =  ASSIGN expr
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Symbol ASSIGN = _symbols[offset + 1];
         final Expr e = (Expr) _symbols[offset + 2].value;
@@ -223,17 +217,17 @@ public class LangParser extends beaver.Parser {
   };
 
   static final ParsingTables PARSING_TABLES = new ParsingTables(
-    "U9pjcBrk4q4Gn#VsOYVc#pC1sy6EmGxqI8Y2Dw2XGAAdeKJY0OAGa6WegH451Gz00oyH2T4" +
-    "ZKO3Z18XD0Y70yjlp6P$TP6UGKZ6dt#pTQlutkxTtsh55qXSo8qvcfIGLEUQxSbXIEI8dv3" +
-    "J7GQc9o4av8qjoZhEwBE9FISDZUKzRWZLaRoj7n4pRd5xYVpCZhUQNFeySq4lypn7XYDJi#" +
-    "brreaDgnLXpLA6nhC#FoJPAipFPHjbnHUmep$V9DihcPG75DrMURR#jYSyqMtuhU9Ke6vkS" +
-    "LMcggkYXMTw3hsCVhHduGV0gJT$tDV6PBHJEcv5vDhEcfKdZlsYYSpklb$ZF1iqdWsP3hv4" +
-    "B1erbVTRzUl2QDBxdUy6hD6kIi5$MMAVWE#oJ5w75TrLbhZLspWP7MwgSiQFYbxCv9ECUsg" +
-    "RVqyYbDd463MFJQmnvPWqQHYOfbAWl8lMc#QWLOusK51hB#bZoM3IL#DX$ofE4fo0pgZocD" +
-    "JNaiMZAkd5b6ijxaEgpxTkpBin7vY8rblcackZ$chyQo$hir$UJyiPrxijmJv5XXNePhiCT" +
-    "U01Fu2MiGfSN54rIXojm0sx3GtWAh#0DKAqu1#o#xYhSXBlm29x1QtWBL4zf1QYyqcjm2#x" +
-    "1OtYUZ#lT2cvbEE0Fy7vqNUZlGW$M2dqVytQpqDVFsy6KVWSsfkyxWc6ugUkEfcw9i7bgce" +
-    "Hg9k7EZjecuTfHqoJWg74SbOnGzPHfgMPWcRuMwnV#9MXo7LY4EZJudHve4tFf3wyeYyC=");
+    "U9pTbxjk4q4KXl$TZPEO#oq4RECBs8O7G48qF04D1GKr3IKI3s24X8H4GKMDU8Wqy198Y0T" +
+    "0GeA4NC1EGY30y8rtBLyQvWnI2ixgc$7Cdd$FNDQQirBsJ7DAjQ2IoZhgrdHCcKxeb0vhYK" +
+    "kgwhJEwOAQgibRNMSaXz4djOk#49iFyfgsHRl4$MP6LiqlUnmTialSpn7#2jJiktrpe2Dcn" +
+    "LXptA29sPyVqtMGvljq7MGd3RwZE7lJTP2TrJAARwOuksxNuZ$KxBWTNvf4mx7fl4bJCNdd" +
+    "5lCUR8$BOCt03NnfqlHTt#8$jEM9tut0E5#7LSiKvwB9Eu$p9KAp5Q7Pj6jqAK8JizORRiE" +
+    "NbZ1ktQtxqgJvh8IJhye#DJdlEd2PLejvLbJX3AnozjNvtLPjU2OsrAKKAd#tw7C1bf#fDb" +
+    "CQeM5iTar4d8K83IDJ1YLoXK1zr7pCYh569OCcPdzYuiHeok6#$nGdyQkWELESg3sDY1EZc" +
+    "RUDQwY9UGyoUxG3M#k9#MWnK1CpdypY$PzgOjRweFuB6MzFvw6Axy4ySxmAD#4UF8Bdi09l" +
+    "O9MN3Kt2bsHo3Mx1NNWCB#0Ll0NEzJI59bo7st0Vdi1BU0tlWAmcAmDPHtO3xi03U5gCwNs" +
+    "FefSFzYDy6BKd#Z$16cnEzAqMTN#YRr3KspFwFTYQVMulNuzqfjsnv1v$jIMoaeHy9E6vAP" +
+    "b8GZibCqaW9LD9rSMhoLdQzVa8TEbhiMl#gxr1kmQ#hlF5x6bp$yeVayTN50==");
 
   public LangParser() {
     super(PARSING_TABLES);

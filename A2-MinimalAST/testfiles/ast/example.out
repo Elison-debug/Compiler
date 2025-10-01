@@ -2,17 +2,27 @@ Program
   List
     Function
       IdDecl ID="a"
-      Param
-        IdDecl ID="a"
+      List
+        Param
+          IdDecl ID="a"
       Block
         List
-          Stmt
-          Stmt
+          Assign
+            IdUse ID="a"
+            Numeral NUMERAL="1"
+          Assign
+            IdUse ID="a"
+            Numeral NUMERAL="1"
     Function
       IdDecl ID="b"
-      Param
-        IdDecl ID="a"
+      List
+        Param
+          IdDecl ID="a"
       Block
         List
-          Stmt
-          Stmt
+          Assign
+            IdUse ID="a"
+            Numeral NUMERAL="1"
+          Assign
+            IdUse ID="a"
+            Numeral NUMERAL="1"
