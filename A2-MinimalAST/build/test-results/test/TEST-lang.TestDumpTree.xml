@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="lang.TestDumpTree" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-10-01T01:26:17" hostname="13600KF" time="0.013">
+<testsuite name="lang.TestDumpTree" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-10-01T01:49:33" hostname="13600KF" time="0.014">
   <properties/>
-  <testcase name="runTest[example.in]" classname="lang.TestDumpTree" time="0.013"/>
+  <testcase name="runTest[example.in]" classname="lang.TestDumpTree" time="0.014"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

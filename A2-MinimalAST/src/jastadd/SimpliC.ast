@@ -20,8 +20,13 @@ abstract Stmt;
 /*** statement ***/
 Assign  : Stmt ::= IdUse Expr;
 VarDecl : Stmt ::= IdDecl [Init:Expr];
+ExprStmt: Stmt ::= Expr;
+Return  : Stmt ::= [Expr];
 
 /*** Expressions ***/
 abstract Expr;
-Numeral : Expr ::= <NUMERAL>;
+Numeral : Expr ::= <NUMERAL:String>;
 IdUse   : Expr ::= <ID:String>;
+
+Call   : Expr ::= Callee:IdUse Arg*;   // param is a expr list
+Arg    ::= Expr;

@@ -78,6 +78,9 @@ stmt_list =
 stmt =
     id_use.a ASSIGN expr.b SEMI {: return new Assign(a,b); :}
   | KW_INT id_decl.a vardecl_opt.b SEMI {: return new VarDecl(a,b); :}
+  | expr.e SEMI                         {: return new ExprStmt(e);  :}
+  | KW_RETURN SEMI                      {: return new Return(new Opt());   :}
+  | KW_RETURN expr.e SEMI               {: return new Return(new Opt(e));  :}
 ;
 
 vardecl_opt =

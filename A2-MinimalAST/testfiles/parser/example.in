@@ -1,10 +1,6 @@
- int a() {
-    int x;
-    int y;
-    x = 5;
-    y = x;
- }
-int b( int a ) { 
+ int a( int c ) {
+    int a;
     a = 1;  
     a = 1;
-}
+    return;
+ }

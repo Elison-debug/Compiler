@@ -70,7 +70,7 @@ Numeral = [0-9]+
 
 
 /* literals & identifiers */
-{ID}          { return sym(Terminals.ID);  }
+{ID}          { return sym(Terminals.ID); }
 {Numeral}     { return sym(Terminals.NUMERAL); }
 
 <<EOF>>       { return sym(Terminals.EOF); }

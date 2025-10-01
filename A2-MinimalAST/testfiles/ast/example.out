@@ -4,25 +4,36 @@ Program
       IdDecl ID="a"
       List
         Param
-          IdDecl ID="a"
+          IdDecl ID="c"
       Block
         List
+          VarDecl
+            IdDecl ID="a"
+            Opt
           Assign
             IdUse ID="a"
             Numeral NUMERAL="1"
           Assign
             IdUse ID="a"
             Numeral NUMERAL="1"
+          Return
+            Opt
     Function
-      IdDecl ID="b"
+      IdDecl ID="a"
       List
         Param
-          IdDecl ID="a"
+          IdDecl ID="c"
       Block
         List
+          VarDecl
+            IdDecl ID="a"
+            Opt
+              Numeral NUMERAL="1"
           Assign
             IdUse ID="a"
             Numeral NUMERAL="1"
           Assign
             IdUse ID="a"
             Numeral NUMERAL="1"
+          Return
+            Opt
