@@ -5,7 +5,7 @@ import java.io.ByteArrayOutputStream;
 import java.lang.reflect.InvocationTargetException;
 /**
  * @ast node
- * @declaredat E:\\course\\master\\compiler\\A2-MinimalAST\\src\\jastadd\\SimpliC.ast:28
+ * @declaredat E:\\course\\master\\compiler\\A2-MinimalAST\\src\\jastadd\\SimpliC.ast:30
  * @astdecl Numeral : Expr ::= <NUMERAL:String>;
  * @production Numeral : {@link Expr} ::= <span class="component">&lt;NUMERAL:{@link String}&gt;</span>;
 

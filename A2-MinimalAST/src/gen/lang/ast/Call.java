@@ -5,7 +5,7 @@ import java.io.ByteArrayOutputStream;
 import java.lang.reflect.InvocationTargetException;
 /**
  * @ast node
- * @declaredat E:\\course\\master\\compiler\\A2-MinimalAST\\src\\jastadd\\SimpliC.ast:31
+ * @declaredat E:\\course\\master\\compiler\\A2-MinimalAST\\src\\jastadd\\SimpliC.ast:33
  * @astdecl Call : Expr ::= Callee:IdUse Arg*;
  * @production Call : {@link Expr} ::= <span class="component">Callee:{@link IdUse}</span> <span class="component">{@link Arg}*</span>;
 

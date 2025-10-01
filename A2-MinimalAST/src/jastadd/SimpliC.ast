@@ -22,6 +22,8 @@ Assign  : Stmt ::= IdUse Expr;
 VarDecl : Stmt ::= IdDecl [Init:Expr];
 ExprStmt: Stmt ::= Expr;
 Return  : Stmt ::= [Expr];
+If      : Stmt ::= Expr Block [ElseBlock:Block];
+While   : Stmt ::= Expr Block;
 
 /*** Expressions ***/
 abstract Expr;
