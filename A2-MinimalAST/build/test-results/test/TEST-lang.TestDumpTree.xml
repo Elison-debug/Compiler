@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="lang.TestDumpTree" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-10-01T02:36:46" hostname="13600KF" time="0.021">
+<testsuite name="lang.TestDumpTree" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-10-01T02:50:12" hostname="13600KF" time="0.021">
   <properties/>
   <testcase name="runTest[example.in]" classname="lang.TestDumpTree" time="0.021"/>
   <system-out><![CDATA[]]></system-out>

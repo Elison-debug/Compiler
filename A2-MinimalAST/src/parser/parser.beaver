@@ -28,6 +28,7 @@
 %typeof stmt_list     = "List";
 %typeof stmt          = "Stmt";
 %typeof param_list    = "List";
+%typeof param_list_opt = "List";
 %typeof param         = "Param";
 %typeof id_use        = "IdUse";
 %typeof id_decl       = "IdDecl";
@@ -40,6 +41,7 @@
 %typeof unary         = "Expr";
 %typeof primary       = "Expr";
 %typeof arg_list      = "List";
+%typeof arg_list_opt  = "List";
 
 %goal program;
 
@@ -51,15 +53,19 @@ function_list =
     ;
 
 function =
-  KW_INT id_decl.a LPAREN param_list.b RPAREN block.c
+  KW_INT id_decl.a LPAREN param_list_opt.b RPAREN block.c
   {:
      return new Function(a, b, c);
   :}
 ;
 
+param_list_opt =
+    /* empty */                 {: return new List(); :}
+  | param_list.a                {: return a;          :}
+  ;
+
 param_list =
-      /* empty */            {: return new List(); :}
-    |  param.a               {: return new List().add(a); :}
+      param.a               {: return new List().add(a); :}
     | param_list.a COMMA param.b   {: return a.add(b); :} //forbidden extra comma
     ;
 
@@ -128,15 +134,21 @@ unary =
 primary =
     NUMERAL.a                              {: String s = (String) a.value; return new Numeral(s); :}
   | id_use.id                              {: return id; :}
-  | id_use.id LPAREN arg_list.args RPAREN  {: return new Call(id, args); :}
+  | id_use.id LPAREN arg_list_opt.args RPAREN  {: return new Call(id, args); :}
   | LPAREN expr.e RPAREN                   {: return e; :}
 ;
 
+arg_list_opt =
+    /* empty */                    {: return new List(); :}
+  | arg_list.as                    {: return as;         :}
+  ;
+
 arg_list =
-    /* empty */                   {: return new List(); :}
-  | expr.e                        {: return new List().add(new Arg(e)); :}
+    expr.e                        {: return new List().add(new Arg(e)); :}
   | arg_list.as COMMA expr.e      {: return as.add(new Arg(e)); :}
 ;
+
+
 
 id_use  = ID.id   {: return new  IdUse(id);   :} ;
 id_decl = ID.id   {: return new  IdDecl(id);  :} ;
