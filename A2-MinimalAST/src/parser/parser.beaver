@@ -90,8 +90,7 @@ stmt =
     id_use.a ASSIGN expr.b SEMI                          {: return new Assign(a,b); :}
   | KW_INT id_decl.a vardecl_opt.b SEMI                  {: return new VarDecl(a,b); :}
   | expr.e SEMI                                          {: return new ExprStmt(e);  :}
-  | KW_RETURN SEMI                                       {: return new Return(new Opt());   :}
-  | KW_RETURN expr.e SEMI                                {: return new Return(new Opt(e));  :}
+  | KW_RETURN expr.e SEMI                                {: return new Return(e);  :}
   | KW_IF LPAREN expr.e RPAREN block.b                   {: return new If(e, b, new Opt()); :}
   | KW_IF LPAREN expr.e RPAREN block.bt KW_ELSE block.be {: return new If(e, bt, new Opt(be)); :}
   | KW_WHILE LPAREN expr.e RPAREN block.b                {: return new While(e, b); :}

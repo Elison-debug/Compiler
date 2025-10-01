@@ -35,8 +35,7 @@ Program
                             IdUse ID="b"
                             IdUse ID="a"
           Return
-            Opt
-              IdUse ID="a"
+            IdUse ID="a"
     Function
       IdDecl ID="gcd2"
       List
@@ -53,20 +52,18 @@ Program
             Block
               List
                 Return
-                  Opt
-                    IdUse ID="a"
+                  IdUse ID="a"
             Opt
           Return
-            Opt
-              Call
-                IdUse ID="gcd2"
-                List
-                  Arg
+            Call
+              IdUse ID="gcd2"
+              List
+                Arg
+                  IdUse ID="b"
+                Arg
+                  Binary OP="%"
+                    IdUse ID="a"
                     IdUse ID="b"
-                  Arg
-                    Binary OP="%"
-                      IdUse ID="a"
-                      IdUse ID="b"
     Function
       IdDecl ID="main"
       List
@@ -137,5 +134,4 @@ Program
                 Arg
                   IdUse ID="diff"
           Return
-            Opt
-              Numeral NUMERAL="0"
+            Numeral NUMERAL="0"

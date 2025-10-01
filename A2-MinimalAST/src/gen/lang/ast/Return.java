@@ -6,8 +6,8 @@ import java.lang.reflect.InvocationTargetException;
 /**
  * @ast node
  * @declaredat E:\\course\\master\\compiler\\A2-MinimalAST\\src\\jastadd\\SimpliC.ast:24
- * @astdecl Return : Stmt ::= [Expr];
- * @production Return : {@link Stmt} ::= <span class="component">[{@link Expr}]</span>;
+ * @astdecl Return : Stmt ::= Expr;
+ * @production Return : {@link Stmt} ::= <span class="component">{@link Expr}</span>;
 
  */
 public class Return extends Stmt implements Cloneable {
@@ -26,48 +26,47 @@ public class Return extends Stmt implements Cloneable {
    */
   public void init$Children() {
     children = new ASTNode[1];
-    setChild(new Opt(), 0);
   }
   /**
-   * @declaredat ASTNode:14
+   * @declaredat ASTNode:13
    */
   @ASTNodeAnnotation.Constructor(
     name = {"Expr"},
-    type = {"Opt<Expr>"},
-    kind = {"Opt"}
+    type = {"Expr"},
+    kind = {"Child"}
   )
-  public Return(Opt<Expr> p0) {
+  public Return(Expr p0) {
     setChild(p0, 0);
   }
   /** @apilevel low-level 
-   * @declaredat ASTNode:23
+   * @declaredat ASTNode:22
    */
   protected int numChildren() {
     return 1;
   }
   /** @apilevel internal 
-   * @declaredat ASTNode:27
+   * @declaredat ASTNode:26
    */
   public void flushAttrCache() {
     super.flushAttrCache();
 
   }
   /** @apilevel internal 
-   * @declaredat ASTNode:32
+   * @declaredat ASTNode:31
    */
   public void flushCollectionCache() {
     super.flushCollectionCache();
 
   }
   /** @apilevel internal 
-   * @declaredat ASTNode:37
+   * @declaredat ASTNode:36
    */
   public Return clone() throws CloneNotSupportedException {
     Return node = (Return) super.clone();
     return node;
   }
   /** @apilevel internal 
-   * @declaredat ASTNode:42
+   * @declaredat ASTNode:41
    */
   public Return copy() {
     try {
@@ -87,7 +86,7 @@ public class Return extends Stmt implements Cloneable {
    * @return dangling copy of the subtree at this node
    * @apilevel low-level
    * @deprecated Please use treeCopy or treeCopyNoTransform instead
-   * @declaredat ASTNode:61
+   * @declaredat ASTNode:60
    */
   @Deprecated
   public Return fullCopy() {
@@ -98,7 +97,7 @@ public class Return extends Stmt implements Cloneable {
    * The copy is dangling, i.e. has no parent.
    * @return dangling copy of the subtree at this node
    * @apilevel low-level
-   * @declaredat ASTNode:71
+   * @declaredat ASTNode:70
    */
   public Return treeCopyNoTransform() {
     Return tree = (Return) copy();
@@ -119,7 +118,7 @@ public class Return extends Stmt implements Cloneable {
    * The copy is dangling, i.e. has no parent.
    * @return dangling copy of the subtree at this node
    * @apilevel low-level
-   * @declaredat ASTNode:91
+   * @declaredat ASTNode:90
    */
   public Return treeCopy() {
     Return tree = (Return) copy();
@@ -135,57 +134,31 @@ public class Return extends Stmt implements Cloneable {
     return tree;
   }
   /**
-   * Replaces the optional node for the Expr child. This is the <code>Opt</code>
-   * node containing the child Expr, not the actual child!
-   * @param opt The new node to be used as the optional node for the Expr child.
-   * @apilevel low-level
-   */
-  public Return setExprOpt(Opt<Expr> opt) {
-    setChild(opt, 0);
-    return this;
-  }
-  /**
-   * Replaces the (optional) Expr child.
-   * @param node The new node to be used as the Expr child.
+   * Replaces the Expr child.
+   * @param node The new node to replace the Expr child.
    * @apilevel high-level
    */
   public Return setExpr(Expr node) {
-    getExprOpt().setChild(node, 0);
+    setChild(node, 0);
     return this;
   }
   /**
-   * Check whether the optional Expr child exists.
-   * @return {@code true} if the optional Expr child exists, {@code false} if it does not.
+   * Retrieves the Expr child.
+   * @return The current node used as the Expr child.
    * @apilevel high-level
    */
-  public boolean hasExpr() {
-    return getExprOpt().getNumChild() != 0;
-  }
-  /**
-   * Retrieves the (optional) Expr child.
-   * @return The Expr child, if it exists. Returns {@code null} otherwise.
-   * @apilevel low-level
-   */
+  @ASTNodeAnnotation.Child(name="Expr")
   public Expr getExpr() {
-    return (Expr) getExprOpt().getChild(0);
+    return (Expr) getChild(0);
   }
   /**
-   * Retrieves the optional node for the Expr child. This is the <code>Opt</code> node containing the child Expr, not the actual child!
-   * @return The optional node for child the Expr child.
-   * @apilevel low-level
-   */
-  @ASTNodeAnnotation.OptChild(name="Expr")
-  public Opt<Expr> getExprOpt() {
-    return (Opt<Expr>) getChild(0);
-  }
-  /**
-   * Retrieves the optional node for child Expr. This is the <code>Opt</code> node containing the child Expr, not the actual child!
+   * Retrieves the Expr child.
    * <p><em>This method does not invoke AST transformations.</em></p>
-   * @return The optional node for child Expr.
+   * @return The current node used as the Expr child.
    * @apilevel low-level
    */
-  public Opt<Expr> getExprOptNoTransform() {
-    return (Opt<Expr>) getChildNoTransform(0);
+  public Expr getExprNoTransform() {
+    return (Expr) getChildNoTransform(0);
   }
 
 }
