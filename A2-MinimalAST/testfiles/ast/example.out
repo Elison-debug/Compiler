@@ -1,39 +1,141 @@
 Program
   List
     Function
-      IdDecl ID="a"
+      IdDecl ID="gcd1"
       List
         Param
-          IdDecl ID="c"
+          IdDecl ID="a"
+        Param
+          IdDecl ID="b"
       Block
         List
-          VarDecl
-            IdDecl ID="a"
-            Opt
-          Assign
-            IdUse ID="a"
-            Numeral NUMERAL="1"
-          Assign
-            IdUse ID="a"
-            Numeral NUMERAL="1"
+          While
+            Binary OP="!="
+              IdUse ID="a"
+              IdUse ID="b"
+            Block
+              List
+                If
+                  Binary OP=">"
+                    IdUse ID="a"
+                    IdUse ID="b"
+                  Block
+                    List
+                      Assign
+                        IdUse ID="a"
+                        Binary OP="-"
+                          IdUse ID="a"
+                          IdUse ID="b"
+                  Opt
+                    Block
+                      List
+                        Assign
+                          IdUse ID="b"
+                          Binary OP="-"
+                            IdUse ID="b"
+                            IdUse ID="a"
           Return
             Opt
+              IdUse ID="a"
     Function
-      IdDecl ID="a"
+      IdDecl ID="gcd2"
       List
         Param
-          IdDecl ID="c"
+          IdDecl ID="a"
+        Param
+          IdDecl ID="b"
+      Block
+        List
+          If
+            Binary OP="=="
+              IdUse ID="b"
+              Numeral NUMERAL="0"
+            Block
+              List
+                Return
+                  Opt
+                    IdUse ID="a"
+            Opt
+          Return
+            Opt
+              Call
+                IdUse ID="gcd2"
+                List
+                  Arg
+                    IdUse ID="b"
+                  Arg
+                    Binary OP="%"
+                      IdUse ID="a"
+                      IdUse ID="b"
+    Function
+      IdDecl ID="main"
+      List
       Block
         List
           VarDecl
             IdDecl ID="a"
             Opt
-              Numeral NUMERAL="1"
+          VarDecl
+            IdDecl ID="b"
+            Opt
           Assign
             IdUse ID="a"
-            Numeral NUMERAL="1"
+            Call
+              IdUse ID="read"
+              List
           Assign
-            IdUse ID="a"
-            Numeral NUMERAL="1"
+            IdUse ID="b"
+            Call
+              IdUse ID="read"
+              List
+          ExprStmt
+            Call
+              IdUse ID="print"
+              List
+                Arg
+                  Call
+                    IdUse ID="gcd1"
+                    List
+                      Arg
+                        IdUse ID="a"
+                      Arg
+                        IdUse ID="b"
+          ExprStmt
+            Call
+              IdUse ID="print"
+              List
+                Arg
+                  Call
+                    IdUse ID="gcd2"
+                    List
+                      Arg
+                        IdUse ID="a"
+                      Arg
+                        IdUse ID="b"
+          VarDecl
+            IdDecl ID="diff"
+            Opt
+              Binary OP="-"
+                Call
+                  IdUse ID="gcd1"
+                  List
+                    Arg
+                      IdUse ID="a"
+                    Arg
+                      IdUse ID="b"
+                Call
+                  IdUse ID="gcd2"
+                  List
+                    Arg
+                      IdUse ID="a"
+                    Arg
+                      IdUse ID="b"
+          ExprStmt
+            Call
+              IdUse ID="print"
+              List
+                Arg
+                  IdUse ID="diff"
           Return
             Opt
+              Numeral NUMERAL="0"

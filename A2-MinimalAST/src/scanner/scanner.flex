@@ -28,13 +28,17 @@ import lang.ast.LangParser.SyntaxError;
 
 // macros
 WhiteSpace = [ ] | \t | \f | \n | \r
+LineComment = "//".*
+BlockComment = "/*" ([^*] | \*+[^*/])* \*+ "/"
+
 ID = [a-zA-Z_][a-zA-Z0-9_]*
 Numeral = [0-9]+
 %%
 
 // discard whitespace information
-{WhiteSpace}  { }
-
+{WhiteSpace}    { /* skip */ }
+{LineComment}   { /* skip */ }
+{BlockComment}  { /* skip */ }
 // token definitions
 /* keywords */
 "int"           { return sym(Terminals.KW_INT);    }

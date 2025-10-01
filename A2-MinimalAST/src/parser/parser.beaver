@@ -60,7 +60,7 @@ function =
 param_list =
       /* empty */            {: return new List(); :}
     |  param.a               {: return new List().add(a); :}
-    | param_list.a param.b   {: return a.add(b); :}
+    | param_list.a COMMA param.b   {: return a.add(b); :} //forbidden extra comma
     ;
 
 param =
@@ -126,8 +126,8 @@ unary =
 ;
 
 primary =
-    NUMERAL.a                              {: return new Numeral(a); :}
-  | id_use.id                              {: return new IdUse(id); :}
+    NUMERAL.a                              {: String s = (String) a.value; return new Numeral(s); :}
+  | id_use.id                              {: return id; :}
   | id_use.id LPAREN arg_list.args RPAREN  {: return new Call(id, args); :}
   | LPAREN expr.e RPAREN                   {: return e; :}
 ;

@@ -24,10 +24,10 @@ public class LangParser extends beaver.Parser {
     public static final short ID = 3;
     public static final short RPAREN = 4;
     public static final short NUMERAL = 5;
-    public static final short SEMI = 6;
-    public static final short COMMA = 7;
-    public static final short KW_INT = 8;
-    public static final short PLUS = 9;
+    public static final short COMMA = 6;
+    public static final short SEMI = 7;
+    public static final short PLUS = 8;
+    public static final short KW_INT = 9;
     public static final short GT = 10;
     public static final short NE = 11;
     public static final short GE = 12;
@@ -52,10 +52,10 @@ public class LangParser extends beaver.Parser {
         "ID",
         "RPAREN",
         "NUMERAL",
-        "SEMI",
         "COMMA",
-        "KW_INT",
+        "SEMI",
         "PLUS",
+        "KW_INT",
         "GT",
         "NE",
         "GE",
@@ -119,18 +119,19 @@ public class LangParser extends beaver.Parser {
         return new List().add(a);
       }
     },
-    new Action() { // [7] param_list =  param_list param
-      public Symbol reduce(Symbol[] _symbols, int offset) {
-        final List a = (List) _symbols[offset + 1].value;
-        final Param b = (Param) _symbols[offset + 2].value;
-        return a.add(b);
-      }
-    },
-    new Action() { // [8] param =  KW_INT id_decl
+    new Action() { // [7] param =  KW_INT id_decl
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Symbol KW_INT = _symbols[offset + 1];
         final IdDecl a = (IdDecl) _symbols[offset + 2].value;
         return new Param(a);
+      }
+    },
+    new Action() { // [8] param_list =  param_list COMMA param
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final List a = (List) _symbols[offset + 1].value;
+        final Symbol COMMA = _symbols[offset + 2];
+        final Param b = (Param) _symbols[offset + 3].value;
+        return a.add(b);
       }
     },
     new Action() { // [9] stmt_list = 
@@ -170,7 +171,7 @@ public class LangParser extends beaver.Parser {
     new Action() { // [14] primary =  NUMERAL
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Symbol a = _symbols[offset + 1];
-        return new Numeral(a);
+        String s = (String) a.value; return new Numeral(s);
       }
     },
     new Action() { // [15] id_use =  ID
@@ -188,7 +189,7 @@ public class LangParser extends beaver.Parser {
     new Action() { // [17] primary =  id_use
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final IdUse id = (IdUse) _symbols[offset + 1].value;
-        return new IdUse(id);
+        return id;
       }
     },
     new Action() { // [18] unary =  primary
@@ -430,34 +431,34 @@ public class LangParser extends beaver.Parser {
   };
 
   static final ParsingTables PARSING_TABLES = new ParsingTables(
-    "U9pjMakC54KO$dPcTcU6NGLvmx0lXe5TG4G55L#e8AWeg8YYX8k9YHw8CHoCCN6DDmyUF7Z" +
-    "GYp4UF7Zme0TZui631m##U8Yu8k#7miek3mK1o##lxkhfwPxPgQvrXzNm$$d#$w#g$#kghg" +
-    "hksUvj8D#5359eHXPvzIskmjL8Om9QCH7jw48d9c46fg07o$4u9cCPw#PZer9u2XsuJPSeB" +
-    "BVhMB9xG$4It6voq59nn3jq$T9Gxfr#V4zGjmAv85uPHFS6qQeWMkr7zt4iVmUrz#j#Cw4#" +
-    "reJYXn28kkG73uRQruRYHqBn4txkE2GMTR4IzNArln2fln3FZN7$yeEs18CRxy399SZrHPs" +
-    "lz5QSSvNUIgv9a6lw#RFIMqatfcCMVK6NfbNDcOhPcAd#2Fev6#dtR9HGPMndZ5LdZ2qhIY" +
-    "XYJenpMbIyLwfwtDCcovUvzSSIataE78Uz4vbhExbUZ3eb48i5M8nhSGCMOX6kgzlFZRRTg" +
-    "25ZrP2nKOrn1jMWs78Krt2sjYUDLIUDZUemvoCop1x5JK5ll#EM8D8shY7spJfdm5WrO6nK" +
-    "wupDJcvDa3kIVXh4KIT4nNkbsZcXDfT#ZbiatHKftsr$$A0VlNTaVtYxfCxUyMGChyyL3jV" +
-    "mDr7nNgbsJgZjWGHZCiVuLLIyLwgTKsvJnpoLo2jNPGLPEiDvtjHHuT3QdSyHOzKHOwDQlP" +
-    "zaOrE7ZLM7ZOrgZ7F8M7N8sAZ6E0UDLGUDZMfiSElipoEGXnquBlDsm5XrmDYenZZxZLNxZ" +
-    "IrhzR$5$Bz3zWd4yk#G#k9nzWh49k3y8X2RWBD783O1vsU1M1kEwZTMzHjRrc7dxIU1MAj#" +
-    "TekAzqgrSq9jZzO$RamUqtPz4ehwiMojPKEYR4zSddzsYOhtIhLpoctg1uT#TegAzqgrSq9" +
-    "jBjVs3cFL3cEZ6YEvpDjsKV5UgNQEt$OaozjqxRP4$NmlAjuhrSu9jRcSptUYuhrIxHosvN" +
-    "ZDbhWwSz339uZPl3wx#GpPnMU90jUh7HtePCqyrXJzkYxIvMsABYaAZn7EZiKw1rLoYbLvv" +
-    "RfqABQAAliPVcmg4Cw6vtk7Fuym3ocLM8I33D4YuwgJExroR45z7PxEoTZdZeYJjiyTKJyk" +
-    "d6dskIFgfmafcGSqrsPY4YPZ2gO6PPSrRJ8ZH0koj7cCGolQz3lVyPZ0#yJ4VsLiBVN74Zk" +
-    "6oxNWidSgpiUMessDUQlNZ$rikAwFFSUx8pHi7pIPLVNce35ZinEd$UQqTou7ntvz4lTZiP" +
-    "lDxqvGpjWVF#0asjTbpdzZVQvmHlMtnEdtD2aBCzpd01dXoBwsusZRW6l1fPy6SLpk8IFUE" +
-    "xOSRI$3lBcCxV$66QrvQz2zIkzhspl1I3d9nEdvPopVunjrRJTWtZ33SH#upDiedmz$UpUz" +
-    "2lr4Uqw$Um6M46k8PudNY7U8JmXv3tL4Vgg90i6yfhN41e9vJUyIdn7RYG4WbIAwY6K4SrB" +
-    "F4wyJxnEV4xk88I3TIfI8vSH6OYln1l41yGNHJmm2cJQYbrX1R2PU9DuaFYI#9FOIvu7cIK" +
-    "GFiPfucdYPU8luYFYAE4XS0bgc4Ok8LSGpH1$nDl4nyJLn5CZoPBCyr#nIOXtn7F4AmJd9S" +
-    "awotn0xWLmpmRdByLnpwuajn0l4UyIdXEJi1l9vVwxtzD7qUKjnWDXdog7wGyHXubYexhZl" +
-    "JqNp$NhvnY4lCVtuS1lBXL3UHRykJKmXklroYUv4Y2Dl##Kh3Pw$$gy$rmWh2VcsQrsqVzR" +
-    "9rrcR$NXBjJ6oVckrUXjGpaIEzP9VVpwITy5ltvJyxUiOaSKeyL9RGFJmQkwcBz7Brq5p6S" +
-    "zbF9kGR$lcyExOmRhvH2TH86OHxNuyaoWoLxuIAcfE2brSULvBR4inBnsWGCXxsyugCFL5p" +
-    "PLZPdZCbFO5eeXcrgUrBoABXVy0ThTH7W==");
+    "U9pjcabm55KOn$ypcMGoOT#NX2mCWMmeYBZ41H5KS4D551IrlCd1eigB5wkmz61PbWSFbgN" +
+    "bpOC73nxqObaUF7Zmu8PHL4GWX802Xa0G4V3v$xhxzRn9TsTUFyc05jzNl#zxo$VrM$hrR0" +
+    "bGw4KEMTGYZuBw2fCm5JMOXWcOWMQqeHKpCH#pqObRy31cePTjtTYY51v5YnVHxKLqiQLKM" +
+    "rcMUwFNVWtgS9DNkjcpfUXLGNbDsBOsAAr7VTXsMrYwFIpT4PRMXQKxrT$6jU#6ICvekTSe" +
+    "Ru0lzwZpHki3HdapagLXZBu4KUSqOYl7Ulvif2VI4eduouSoqNfoKyXawsXVwbF6KzGPdrH" +
+    "YlugIJ4#VelxqIPLpsYULBCGyBA1l2kfpOsBce8X6zKSupgd8o96MICI8jcf4LFkWjXYBq1" +
+    "x9EIagNjTZhdjIHmMofD9COgJ38SVXl4NssaQk4gDE2BGzh2p75LY1fRWIoop6kTfk63Mih" +
+    "HeMrTxKICvnTLoiNofvKyrepmvfguP4jJTrpFM899vHN1kEzZkkBvLPysov6jdNUN77j5N7" +
+    "HBKtjUBSREI65B7$PfmgvQYZek9rFId6w74PvqZ5aDMHbbljhn#EuvsTqfcfS7PykOJlp#K" +
+    "Sti7VHCNhUbACqNDNYZdfQ$mgAbxNas9AFUgmhrBIBJ5POPJNxxnlwX2QYErw1hLLWwBQcn" +
+    "e$JhgvgOFQgeEYsfiQoHdGLWs8Qczg9EU0jkg0gFQcHYPtd$qwGhdV8STbt$grLVsYsfiQo" +
+    "TclhTelgdrGY$qi5dmEsIVGzbXDpi$PAz2coVb5e4sJiqUWJPFpiq1hbQDsQwjsYseVrCRQ" +
+    "jvy4MhjnVXGLh#j9CKRFHfihZv9DvC5qAUe7drJoKCfu4PVlJBj4nUjwKaofHttlCCvtek9" +
+    "rFId6w75vjlkqLNsYsfiQINBPjsz5nUjwKapGymZhEtrIZVEDg7XTJuenUbpMyxMeU5rFYc" +
+    "5FmNjgssWxU8$arvQ5V99RCP$V9ffunvhHmjObR2a6RQrCRqLNMKIXh1Oj5vdZbqnR7brgq" +
+    "wMQcBPA9PZNLfJakIbFq5cU4us84sIJ#yRAGOxK8LynTcxW4UafLCprnh2BZURO2shInJkF" +
+    "OxqA8sUEGuxBt5noCiZAtg4sgCUi3pCm4xCmEwoxd8DCQOR8evw#0HCm4PCm6LCm5TCm$OB" +
+    "ChU9fZhc6o$FZSjv6hSSknxC9#rPv7DlzSBq$zZd#gqZLpa6cT5UhEJSRSJflJcVdukJOtf" +
+    "$KurY$KnajEVlhXpcfpdKfvxzoVoxdZEDxYTFxQTeiVdzntWFaK6l$AQ5ghubEurGfn#Krv" +
+    "0AS7RiSprw4VNEPs$yjPxpshKglLTNwZk7o$BXyPxgKN#EhzMnNOTymp$4SkEpREA#7xxrR" +
+    "duVtZVQqzzkB$rTw#MlJK#G5yXRvaCWlLuFoLaqQ2UCowyacmhZCs#GZqaUE0TayOLosbsm" +
+    "asydBv1to2Tb5Xe6Q2QITh29Ro3FaLV8k#PJi9gU0N84i9cl8O#HPyXfvZtn6zf8pGEqCif" +
+    "Ii9a#IvyZhv7toEJb0pWDrSyXoieuyGNQGDya7v0jo2CXpiNck8R#IR23Ro8la3S8zoNz93" +
+    "fCXeBw5h21SQ$tJv2No2lcOx2GISn8e58FzthE3PeT$E$h9FbqtsWS2FnZuG#I8qNzYT4xG" +
+    "BlyVKIDb#WQpZ$MfHjove4tE0TU9vg3UHdVKo97$PEact0VmVeBt2ck9$DV7#j7Ziqt#Xsn" +
+    "pK7uyRevitnRNRWDbPDIrjWVjPqR5dGtwjwR$vVQIaMLevqFNJJhuNBVHjzFpII0PBFJADU" +
+    "XYVH5V9vlPraLQI2Df8Wk2ydnIPBpSJV5Tf9Mv$g#kMUzNNaqZQIOjCUZsefShrypncbdFD" +
+    "v8YFs5tUlsr98#UVm1pwubZ");
 
   public LangParser() {
     super(PARSING_TABLES);

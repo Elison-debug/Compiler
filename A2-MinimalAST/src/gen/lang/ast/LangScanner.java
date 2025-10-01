@@ -37,7 +37,7 @@ public final class LangScanner extends beaver.Scanner {
   private static final int [] ZZ_CMAP_TOP = zzUnpackcmap_top();
 
   private static final String ZZ_CMAP_TOP_PACKED_0 =
-    "\1\0\u10ff\u0100";
+    "\1\0\37\u0100\1\u0200\267\u0100\10\u0300\u1020\u0100";
 
   private static int [] zzUnpackcmap_top() {
     int [] result = new int[4352];
@@ -65,16 +65,17 @@ public final class LangScanner extends beaver.Scanner {
   private static final int [] ZZ_CMAP_BLOCKS = zzUnpackcmap_blocks();
 
   private static final String ZZ_CMAP_BLOCKS_PACKED_0 =
-    "\11\0\2\1\1\0\2\1\22\0\1\1\1\2\3\0"+
-    "\1\3\2\0\1\4\1\5\1\6\1\7\1\10\1\11"+
-    "\1\0\1\12\12\13\1\0\1\14\1\15\1\16\1\17"+
-    "\2\0\32\20\4\0\1\20\1\0\4\20\1\21\1\22"+
-    "\1\20\1\23\1\24\2\20\1\25\1\20\1\26\3\20"+
-    "\1\27\1\30\1\31\1\32\1\20\1\33\3\20\1\34"+
-    "\1\0\1\35\u0182\0";
+    "\11\0\1\1\1\2\1\3\2\2\22\0\1\1\1\4"+
+    "\3\0\1\5\2\0\1\6\1\7\1\10\1\11\1\12"+
+    "\1\13\1\0\1\14\12\15\1\0\1\16\1\17\1\20"+
+    "\1\21\2\0\32\22\4\0\1\22\1\0\4\22\1\23"+
+    "\1\24\1\22\1\25\1\26\2\22\1\27\1\22\1\30"+
+    "\3\22\1\31\1\32\1\33\1\34\1\22\1\35\3\22"+
+    "\1\36\1\0\1\37\7\0\1\3\u01a2\0\2\3\326\0"+
+    "\u0100\3";
 
   private static int [] zzUnpackcmap_blocks() {
-    int [] result = new int[512];
+    int [] result = new int[1024];
     int offset = 0;
     offset = zzUnpackcmap_blocks(ZZ_CMAP_BLOCKS_PACKED_0, offset, result);
     return result;
@@ -100,12 +101,12 @@ public final class LangScanner extends beaver.Scanner {
   private static final String ZZ_ACTION_PACKED_0 =
     "\1\0\1\1\1\2\1\1\1\3\1\4\1\5\1\6"+
     "\1\7\1\10\1\11\1\12\1\13\1\14\1\15\1\16"+
-    "\1\17\5\20\1\21\1\22\1\23\1\24\1\25\1\26"+
-    "\1\20\1\27\4\20\1\30\2\20\1\31\3\20\1\32"+
-    "\1\33";
+    "\1\17\5\20\1\21\1\22\1\23\1\0\1\2\1\24"+
+    "\1\25\1\26\1\20\1\27\3\20\1\0\1\20\1\30"+
+    "\2\20\1\31\3\20\1\32\1\33";
 
   private static int [] zzUnpackAction() {
-    int [] result = new int[43];
+    int [] result = new int[46];
     int offset = 0;
     offset = zzUnpackAction(ZZ_ACTION_PACKED_0, offset, result);
     return result;
@@ -130,15 +131,15 @@ public final class LangScanner extends beaver.Scanner {
   private static final int [] ZZ_ROWMAP = zzUnpackRowMap();
 
   private static final String ZZ_ROWMAP_PACKED_0 =
-    "\0\0\0\36\0\36\0\74\0\36\0\36\0\36\0\36"+
-    "\0\36\0\36\0\36\0\36\0\132\0\36\0\170\0\226"+
-    "\0\264\0\322\0\360\0\u010e\0\u012c\0\u014a\0\36\0\36"+
-    "\0\36\0\36\0\36\0\36\0\u0168\0\322\0\u0186\0\u01a4"+
-    "\0\u01c2\0\u01e0\0\322\0\u01fe\0\u021c\0\322\0\u023a\0\u0258"+
-    "\0\u0276\0\322\0\322";
+    "\0\0\0\40\0\40\0\100\0\40\0\40\0\40\0\40"+
+    "\0\40\0\40\0\40\0\140\0\200\0\40\0\240\0\300"+
+    "\0\340\0\u0100\0\u0120\0\u0140\0\u0160\0\u0180\0\40\0\40"+
+    "\0\40\0\u01a0\0\u01c0\0\40\0\40\0\40\0\u01e0\0\u0100"+
+    "\0\u0200\0\u0220\0\u0240\0\u0260\0\u0280\0\u0100\0\u02a0\0\u02c0"+
+    "\0\u0100\0\u02e0\0\u0300\0\u0320\0\u0100\0\u0100";
 
   private static int [] zzUnpackRowMap() {
-    int [] result = new int[43];
+    int [] result = new int[46];
     int offset = 0;
     offset = zzUnpackRowMap(ZZ_ROWMAP_PACKED_0, offset, result);
     return result;
@@ -161,25 +162,28 @@ public final class LangScanner extends beaver.Scanner {
   private static final int [] ZZ_TRANS = zzUnpackTrans();
 
   private static final String ZZ_TRANS_PACKED_0 =
-    "\1\2\1\3\1\4\1\5\1\6\1\7\1\10\1\11"+
-    "\1\12\1\13\1\14\1\15\1\16\1\17\1\20\1\21"+
-    "\1\22\1\23\2\22\1\24\2\22\1\25\3\22\1\26"+
-    "\1\27\1\30\54\0\1\31\32\0\1\15\40\0\1\32"+
-    "\35\0\1\33\35\0\1\34\32\0\1\22\4\0\14\22"+
-    "\15\0\1\22\4\0\5\22\1\35\6\22\15\0\1\22"+
-    "\4\0\2\22\1\36\3\22\1\37\5\22\15\0\1\22"+
-    "\4\0\1\22\1\40\12\22\15\0\1\22\4\0\3\22"+
-    "\1\41\10\22\15\0\1\22\4\0\10\22\1\42\3\22"+
-    "\15\0\1\22\4\0\11\22\1\43\2\22\15\0\1\22"+
-    "\4\0\11\22\1\44\2\22\15\0\1\22\4\0\4\22"+
-    "\1\45\7\22\15\0\1\22\4\0\1\22\1\46\12\22"+
-    "\15\0\1\22\4\0\12\22\1\47\1\22\15\0\1\22"+
-    "\4\0\5\22\1\50\6\22\15\0\1\22\4\0\7\22"+
-    "\1\51\4\22\15\0\1\22\4\0\1\22\1\52\12\22"+
-    "\15\0\1\22\4\0\6\22\1\53\5\22\2\0";
+    "\1\2\2\3\1\2\1\4\1\5\1\6\1\7\1\10"+
+    "\1\11\1\12\1\13\1\14\1\15\1\16\1\17\1\20"+
+    "\1\21\1\22\1\23\2\22\1\24\2\22\1\25\3\22"+
+    "\1\26\1\27\1\30\60\0\1\31\27\0\1\32\3\0"+
+    "\1\33\40\0\1\15\42\0\1\34\37\0\1\35\37\0"+
+    "\1\36\34\0\1\22\4\0\14\22\17\0\1\22\4\0"+
+    "\5\22\1\37\6\22\17\0\1\22\4\0\2\22\1\40"+
+    "\3\22\1\41\5\22\17\0\1\22\4\0\1\22\1\42"+
+    "\12\22\17\0\1\22\4\0\3\22\1\43\10\22\2\0"+
+    "\10\32\1\44\27\32\2\33\2\0\34\33\15\0\1\22"+
+    "\4\0\10\22\1\45\3\22\17\0\1\22\4\0\11\22"+
+    "\1\46\2\22\17\0\1\22\4\0\11\22\1\47\2\22"+
+    "\17\0\1\22\4\0\4\22\1\50\7\22\2\0\10\32"+
+    "\1\44\3\32\1\3\23\32\15\0\1\22\4\0\1\22"+
+    "\1\51\12\22\17\0\1\22\4\0\12\22\1\52\1\22"+
+    "\17\0\1\22\4\0\5\22\1\53\6\22\17\0\1\22"+
+    "\4\0\7\22\1\54\4\22\17\0\1\22\4\0\1\22"+
+    "\1\55\12\22\17\0\1\22\4\0\6\22\1\56\5\22"+
+    "\2\0";
 
   private static int [] zzUnpackTrans() {
-    int [] result = new int[660];
+    int [] result = new int[832];
     int offset = 0;
     offset = zzUnpackTrans(ZZ_TRANS_PACKED_0, offset, result);
     return result;
@@ -222,11 +226,11 @@ public final class LangScanner extends beaver.Scanner {
   private static final int [] ZZ_ATTRIBUTE = zzUnpackAttribute();
 
   private static final String ZZ_ATTRIBUTE_PACKED_0 =
-    "\1\0\2\11\1\1\10\11\1\1\1\11\10\1\6\11"+
-    "\17\1";
+    "\1\0\2\11\1\1\7\11\2\1\1\11\10\1\3\11"+
+    "\1\0\1\1\3\11\5\1\1\0\12\1";
 
   private static int [] zzUnpackAttribute() {
-    int [] result = new int[43];
+    int [] result = new int[46];
     int offset = 0;
     offset = zzUnpackAttribute(ZZ_ATTRIBUTE_PACKED_0, offset, result);
     return result;
@@ -709,7 +713,7 @@ public final class LangScanner extends beaver.Scanner {
             // fall through
           case 28: break;
           case 2:
-            { 
+            { /* skip */
             }
             // fall through
           case 29: break;
