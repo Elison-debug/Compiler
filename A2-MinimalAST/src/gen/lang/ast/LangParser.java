@@ -22,12 +22,12 @@ public class LangParser extends beaver.Parser {
     public static final short KW_INT = 1;
     public static final short ID = 2;
     public static final short SEMI = 3;
-    public static final short RPAREN = 4;
-    public static final short RBRACE = 5;
+    public static final short RBRACE = 4;
+    public static final short RPAREN = 5;
     public static final short ASSIGN = 6;
     public static final short LPAREN = 7;
-    public static final short LBRACE = 8;
-    public static final short NUMERAL = 9;
+    public static final short NUMERAL = 8;
+    public static final short LBRACE = 9;
     public static final short COMMA = 10;
     public static final short KW_IF = 11;
     public static final short STAR = 12;
@@ -50,12 +50,12 @@ public class LangParser extends beaver.Parser {
         "KW_INT",
         "ID",
         "SEMI",
-        "RPAREN",
         "RBRACE",
+        "RPAREN",
         "ASSIGN",
         "LPAREN",
-        "LBRACE",
         "NUMERAL",
+        "LBRACE",
         "COMMA",
         "KW_IF",
         "STAR",
@@ -171,26 +171,31 @@ public class LangParser extends beaver.Parser {
         return new Block(ss);
       }
     },
-    Action.RETURN, // [14] expr =  primary (default action: return symbol 1)
-    new Action() { // [15] primary =  id_use
+    new Action() { // [14] vardecl_opt = 
       public Symbol reduce(Symbol[] _symbols, int offset) {
-        final IdUse b = (IdUse) _symbols[offset + 1].value;
-        return new IdUse(b) ;
+        return new Opt();
       }
     },
-    new Action() { // [16] primary =  numeral
+    new Action() { // [15] primary =  numeral
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Symbol a = _symbols[offset + 1];
         return new Numeral(a);
       }
     },
-    new Action() { // [17] numeral =  NUMERAL
+    new Action() { // [16] primary =  id_use
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final IdUse a = (IdUse) _symbols[offset + 1].value;
+        return new IdUse(a)  ;
+      }
+    },
+    Action.RETURN, // [17] expr =  primary (default action: return symbol 1)
+    new Action() { // [18] numeral =  NUMERAL
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Symbol num = _symbols[offset + 1];
         return new Numeral(num);
       }
     },
-    new Action() { // [18] stmt =  id_use ASSIGN expr SEMI
+    new Action() { // [19] stmt =  id_use ASSIGN expr SEMI
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final IdUse a = (IdUse) _symbols[offset + 1].value;
         final Symbol ASSIGN = _symbols[offset + 2];
@@ -199,18 +204,36 @@ public class LangParser extends beaver.Parser {
         return new Assign(a,b);
       }
     },
+    new Action() { // [20] stmt =  KW_INT id_decl vardecl_opt SEMI
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Symbol KW_INT = _symbols[offset + 1];
+        final IdDecl a = (IdDecl) _symbols[offset + 2].value;
+        final Opt b = (Opt) _symbols[offset + 3].value;
+        final Symbol SEMI = _symbols[offset + 4];
+        return new VarDecl(a,b);
+      }
+    },
+    new Action() { // [21] vardecl_opt =  ASSIGN expr
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Symbol ASSIGN = _symbols[offset + 1];
+        final Expr e = (Expr) _symbols[offset + 2].value;
+        return new Opt(e);
+      }
+    },
   };
 
   static final ParsingTables PARSING_TABLES = new ParsingTables(
-    "U9pTbqbA0q4KXl#griGupqCIJTGu740GF8CRDvx0XIkl41744xWLF8GRlOG8da1Kr3Z4UIx" +
-    "$7c8dwg9U2IvyyBsYclfurLMGrm6yTjH18uaKwj62LdIQ4jhXeGTDf0jPz26CJ92xaSQWOK" +
-    "0Q2R41DCWLyyutaZflyZfeb2lczMksS5xCYxXGizYeE6qYn#L#dkDixJp5sJewHAl3Eeznj" +
-    "exUm7aGrRatzw8QldCNP#i8zeP#aJCWMXs4kOspjNCJPsldsbnBrWVHMpCRigfJ5bS1SdB5" +
-    "N3aubmxEXODp7cN5CykIONQ03F8Ouso2NM34xmILRi1#a0loE4PHeAYCC5XB7D0Epb$jBUd" +
-    "W13j3dSHtUX#nKRitQyVbVbpgk3WDajM$g1ES0Uf5ZikTkjHnSHAIrP7ZoSs$FRVFMShAyQ" +
-    "HL$g4JtG$FFB#Cy1UIGvfCaLcoI5R8EjaYk#I4L#IHB9acSsI1h98DiatsI0dGch2hwXaoJ" +
-    "vR86jaaEsIVi1jwZL7zWo9JCTpU4JcipAkUdv8pSbxrx3WQorNFRdvmxxu#g#2VWRp3Veik" +
-    "zbZ5tghOOpMxhE9SiyygejbxDRkh$mMJuAXuqegZPcMFtnwAVJUaG0Rv7sZo0$$XNHi=");
+    "U9pjcBrk4q4Gn#VsOYVc#pC1sy6EmGxqI8Y2Dw2XGAAdeKJY0OAGa6WegH451Gz00oyH2T4" +
+    "ZKO3Z18XD0Y70yjlp6P$TP6UGKZ6dt#pTQlutkxTtsh55qXSo8qvcfIGLEUQxSbXIEI8dv3" +
+    "J7GQc9o4av8qjoZhEwBE9FISDZUKzRWZLaRoj7n4pRd5xYVpCZhUQNFeySq4lypn7XYDJi#" +
+    "brreaDgnLXpLA6nhC#FoJPAipFPHjbnHUmep$V9DihcPG75DrMURR#jYSyqMtuhU9Ke6vkS" +
+    "LMcggkYXMTw3hsCVhHduGV0gJT$tDV6PBHJEcv5vDhEcfKdZlsYYSpklb$ZF1iqdWsP3hv4" +
+    "B1erbVTRzUl2QDBxdUy6hD6kIi5$MMAVWE#oJ5w75TrLbhZLspWP7MwgSiQFYbxCv9ECUsg" +
+    "RVqyYbDd463MFJQmnvPWqQHYOfbAWl8lMc#QWLOusK51hB#bZoM3IL#DX$ofE4fo0pgZocD" +
+    "JNaiMZAkd5b6ijxaEgpxTkpBin7vY8rblcackZ$chyQo$hir$UJyiPrxijmJv5XXNePhiCT" +
+    "U01Fu2MiGfSN54rIXojm0sx3GtWAh#0DKAqu1#o#xYhSXBlm29x1QtWBL4zf1QYyqcjm2#x" +
+    "1OtYUZ#lT2cvbEE0Fy7vqNUZlGW$M2dqVytQpqDVFsy6KVWSsfkyxWc6ugUkEfcw9i7bgce" +
+    "Hg9k7EZjecuTfHqoJWg74SbOnGzPHfgMPWcRuMwnV#9MXo7LY4EZJudHve4tFf3wyeYyC=");
 
   public LangParser() {
     super(PARSING_TABLES);

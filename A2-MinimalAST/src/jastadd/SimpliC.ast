@@ -19,7 +19,7 @@ abstract Stmt;
 
 /*** statement ***/
 Assign  : Stmt ::= IdUse Expr;
-
+VarDecl : Stmt ::= IdDecl [Init:Expr];
 
 /*** Expressions ***/
 abstract Expr;

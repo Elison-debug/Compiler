@@ -1,8 +1,10 @@
-int a( int a) { 
-    int a = 1;  
-    int a = 1; 
-}
+ int a() {
+    int x;
+    int y;
+    x = 5;
+    y = x;
+ }
 int b( int a ) { 
-    int a = 1;  
-    int a = 1; 
+    a = 1;  
+    a = 1;
 }

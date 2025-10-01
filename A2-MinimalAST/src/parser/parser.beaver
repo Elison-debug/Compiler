@@ -32,6 +32,8 @@
 %typeof id_use        = "IdUse";
 %typeof id_decl       = "IdDecl";
 
+%typeof vardecl_opt   = "Opt";
+
 %typeof expr          = "Expr";
 %typeof primary       = "Expr";
 
@@ -75,6 +77,12 @@ stmt_list =
 // ---------------- Statements ----------------
 stmt =
     id_use.a ASSIGN expr.b SEMI {: return new Assign(a,b); :}
+  | KW_INT id_decl.a vardecl_opt.b SEMI {: return new VarDecl(a,b); :}
+;
+
+vardecl_opt =
+    /* empty */                       {: return new Opt(); :}
+  | ASSIGN expr.e                     {: return new Opt(e); :}
 ;
 
 // ---------------- Expressions ----------------
@@ -82,7 +90,7 @@ expr = primary;
 
 primary =
   numeral.a       {: return new Numeral(a); :}
-  | id_use.b      {: return new IdUse(b) ; :}
+  | id_use.a      {: return new IdUse(a)  ; :}
 ;
 
 
