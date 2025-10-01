@@ -19,59 +19,59 @@ public class LangParser extends beaver.Parser {
 
   public static class Terminals {
     public static final short EOF = 0;
-    public static final short KW_INT = 1;
-    public static final short ID = 2;
-    public static final short SEMI = 3;
-    public static final short NUMERAL = 4;
-    public static final short KW_RETURN = 5;
-    public static final short RBRACE = 6;
-    public static final short RPAREN = 7;
-    public static final short ASSIGN = 8;
-    public static final short LPAREN = 9;
-    public static final short LBRACE = 10;
-    public static final short COMMA = 11;
-    public static final short KW_IF = 12;
-    public static final short STAR = 13;
-    public static final short GT = 14;
-    public static final short PLUS = 15;
-    public static final short NE = 16;
-    public static final short MINUS = 17;
-    public static final short KW_WHILE = 18;
-    public static final short KW_ELSE = 19;
-    public static final short GE = 20;
-    public static final short LE = 21;
-    public static final short MOD = 22;
-    public static final short EQ = 23;
-    public static final short SLASH = 24;
-    public static final short LT = 25;
+    public static final short MINUS = 1;
+    public static final short LPAREN = 2;
+    public static final short RPAREN = 3;
+    public static final short ID = 4;
+    public static final short SEMI = 5;
+    public static final short NUMERAL = 6;
+    public static final short COMMA = 7;
+    public static final short PLUS = 8;
+    public static final short KW_INT = 9;
+    public static final short GT = 10;
+    public static final short NE = 11;
+    public static final short GE = 12;
+    public static final short LE = 13;
+    public static final short EQ = 14;
+    public static final short LT = 15;
+    public static final short STAR = 16;
+    public static final short MOD = 17;
+    public static final short SLASH = 18;
+    public static final short KW_RETURN = 19;
+    public static final short RBRACE = 20;
+    public static final short ASSIGN = 21;
+    public static final short LBRACE = 22;
+    public static final short KW_IF = 23;
+    public static final short KW_WHILE = 24;
+    public static final short KW_ELSE = 25;
 
     public static final String[] NAMES = {
         "EOF",
-        "KW_INT",
+        "MINUS",
+        "LPAREN",
+        "RPAREN",
         "ID",
         "SEMI",
         "NUMERAL",
-        "KW_RETURN",
-        "RBRACE",
-        "RPAREN",
-        "ASSIGN",
-        "LPAREN",
-        "LBRACE",
         "COMMA",
-        "KW_IF",
-        "STAR",
-        "GT",
         "PLUS",
+        "KW_INT",
+        "GT",
         "NE",
-        "MINUS",
-        "KW_WHILE",
-        "KW_ELSE",
         "GE",
         "LE",
-        "MOD",
         "EQ",
-        "SLASH",
         "LT",
+        "STAR",
+        "MOD",
+        "SLASH",
+        "KW_RETURN",
+        "RBRACE",
+        "ASSIGN",
+        "LBRACE",
+        "KW_IF",
+        "KW_WHILE",
+        "KW_ELSE",
     };
   }
 
@@ -144,19 +144,24 @@ public class LangParser extends beaver.Parser {
         return new Function(a, b, c);
       }
     },
-    new Action() { // [10] stmt_list =  stmt
+    new Action() { // [10] add =  mul
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Expr m = (Expr) _symbols[offset + 1].value;
+        return m;
+      }
+    },
+    new Action() { // [11] stmt_list =  stmt
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Stmt s = (Stmt) _symbols[offset + 1].value;
         return new List().add(s);
       }
     },
-    new Action() { // [11] primary =  id_use
+    new Action() { // [12] expr =  add
       public Symbol reduce(Symbol[] _symbols, int offset) {
-        final IdUse a = (IdUse) _symbols[offset + 1].value;
-        return new IdUse(a)  ;
+        final Expr a = (Expr) _symbols[offset + 1].value;
+        return a;
       }
     },
-    Action.RETURN, // [12] expr =  primary (default action: return symbol 1)
     new Action() { // [13] primary =  NUMERAL
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Symbol a = _symbols[offset + 1];
@@ -169,21 +174,51 @@ public class LangParser extends beaver.Parser {
         return new  IdUse(id);
       }
     },
-    new Action() { // [15] stmt =  expr SEMI
+    new Action() { // [15] mul =  unary
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Expr u = (Expr) _symbols[offset + 1].value;
+        return u;
+      }
+    },
+    new Action() { // [16] primary =  id_use
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final IdUse id = (IdUse) _symbols[offset + 1].value;
+        return new IdUse(id);
+      }
+    },
+    new Action() { // [17] unary =  primary
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Expr primary = (Expr) _symbols[offset + 1].value;
+        return primary;
+      }
+    },
+    new Action() { // [18] stmt =  expr SEMI
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Expr e = (Expr) _symbols[offset + 1].value;
         final Symbol SEMI = _symbols[offset + 2];
         return new ExprStmt(e);
       }
     },
-    new Action() { // [16] stmt_list =  stmt_list stmt
+    new Action() { // [19] vardecl_opt = 
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        return new Opt();
+      }
+    },
+    new Action() { // [20] stmt =  KW_RETURN SEMI
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Symbol KW_RETURN = _symbols[offset + 1];
+        final Symbol SEMI = _symbols[offset + 2];
+        return new Return(new Opt());
+      }
+    },
+    new Action() { // [21] stmt_list =  stmt_list stmt
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final List ss = (List) _symbols[offset + 1].value;
         final Stmt s = (Stmt) _symbols[offset + 2].value;
         return ss.add(s);
       }
     },
-    new Action() { // [17] block =  LBRACE stmt_list RBRACE
+    new Action() { // [22] block =  LBRACE stmt_list RBRACE
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Symbol LBRACE = _symbols[offset + 1];
         final List ss = (List) _symbols[offset + 2].value;
@@ -191,19 +226,115 @@ public class LangParser extends beaver.Parser {
         return new Block(ss);
       }
     },
-    new Action() { // [18] vardecl_opt = 
+    new Action() { // [23] arg_list = 
       public Symbol reduce(Symbol[] _symbols, int offset) {
-        return new Opt();
+        return new List();
       }
     },
-    new Action() { // [19] stmt =  KW_RETURN SEMI
+    new Action() { // [24] unary =  MINUS unary
       public Symbol reduce(Symbol[] _symbols, int offset) {
-        final Symbol KW_RETURN = _symbols[offset + 1];
-        final Symbol SEMI = _symbols[offset + 2];
-        return new Return(new Opt());
+        final Symbol MINUS = _symbols[offset + 1];
+        final Expr u = (Expr) _symbols[offset + 2].value;
+        return new Unary(u, "-");
       }
     },
-    new Action() { // [20] stmt =  KW_RETURN expr SEMI
+    new Action() { // [25] mul =  mul MOD unary
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Expr m = (Expr) _symbols[offset + 1].value;
+        final Symbol MOD = _symbols[offset + 2];
+        final Expr u = (Expr) _symbols[offset + 3].value;
+        return new Binary(m, u, "%");
+      }
+    },
+    new Action() { // [26] mul =  mul SLASH unary
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Expr m = (Expr) _symbols[offset + 1].value;
+        final Symbol SLASH = _symbols[offset + 2];
+        final Expr u = (Expr) _symbols[offset + 3].value;
+        return new Binary(m, u, "/");
+      }
+    },
+    new Action() { // [27] mul =  mul STAR unary
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Expr m = (Expr) _symbols[offset + 1].value;
+        final Symbol STAR = _symbols[offset + 2];
+        final Expr u = (Expr) _symbols[offset + 3].value;
+        return new Binary(m, u, "*");
+      }
+    },
+    new Action() { // [28] primary =  LPAREN expr RPAREN
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Symbol LPAREN = _symbols[offset + 1];
+        final Expr e = (Expr) _symbols[offset + 2].value;
+        final Symbol RPAREN = _symbols[offset + 3];
+        return e;
+      }
+    },
+    new Action() { // [29] add =  add PLUS mul
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Expr a = (Expr) _symbols[offset + 1].value;
+        final Symbol PLUS = _symbols[offset + 2];
+        final Expr m = (Expr) _symbols[offset + 3].value;
+        return new Binary(a, m, "+");
+      }
+    },
+    new Action() { // [30] expr =  add LE add
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Expr a = (Expr) _symbols[offset + 1].value;
+        final Symbol LE = _symbols[offset + 2];
+        final Expr b = (Expr) _symbols[offset + 3].value;
+        return new Binary(a, b, "<=");
+      }
+    },
+    new Action() { // [31] expr =  add NE add
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Expr a = (Expr) _symbols[offset + 1].value;
+        final Symbol NE = _symbols[offset + 2];
+        final Expr b = (Expr) _symbols[offset + 3].value;
+        return new Binary(a, b, "!=");
+      }
+    },
+    new Action() { // [32] expr =  add EQ add
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Expr a = (Expr) _symbols[offset + 1].value;
+        final Symbol EQ = _symbols[offset + 2];
+        final Expr b = (Expr) _symbols[offset + 3].value;
+        return new Binary(a, b, "==");
+      }
+    },
+    new Action() { // [33] expr =  add LT add
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Expr a = (Expr) _symbols[offset + 1].value;
+        final Symbol LT = _symbols[offset + 2];
+        final Expr b = (Expr) _symbols[offset + 3].value;
+        return new Binary(a, b, "<");
+      }
+    },
+    new Action() { // [34] expr =  add GT add
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Expr a = (Expr) _symbols[offset + 1].value;
+        final Symbol GT = _symbols[offset + 2];
+        final Expr b = (Expr) _symbols[offset + 3].value;
+        return new Binary(a, b, ">");
+      }
+    },
+    new Action() { // [35] add =  add MINUS mul
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Expr a = (Expr) _symbols[offset + 1].value;
+        final Symbol MINUS = _symbols[offset + 2];
+        final Expr m = (Expr) _symbols[offset + 3].value;
+        return new Binary(a, m, "-");
+      }
+    },
+    new Action() { // [36] expr =  add GE add
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Expr a = (Expr) _symbols[offset + 1].value;
+        final Symbol GE = _symbols[offset + 2];
+        final Expr b = (Expr) _symbols[offset + 3].value;
+        return new Binary(a, b, ">=");
+      }
+    },
+    new Action() { // [37] stmt =  KW_RETURN expr SEMI
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Symbol KW_RETURN = _symbols[offset + 1];
         final Expr e = (Expr) _symbols[offset + 2].value;
@@ -211,7 +342,13 @@ public class LangParser extends beaver.Parser {
         return new Return(new Opt(e));
       }
     },
-    new Action() { // [21] stmt =  KW_INT id_decl vardecl_opt SEMI
+    new Action() { // [38] arg_list =  expr
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final Expr e = (Expr) _symbols[offset + 1].value;
+        return new List().add(new Arg(e));
+      }
+    },
+    new Action() { // [39] stmt =  KW_INT id_decl vardecl_opt SEMI
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Symbol KW_INT = _symbols[offset + 1];
         final IdDecl a = (IdDecl) _symbols[offset + 2].value;
@@ -220,14 +357,14 @@ public class LangParser extends beaver.Parser {
         return new VarDecl(a,b);
       }
     },
-    new Action() { // [22] vardecl_opt =  ASSIGN expr
+    new Action() { // [40] vardecl_opt =  ASSIGN expr
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final Symbol ASSIGN = _symbols[offset + 1];
         final Expr e = (Expr) _symbols[offset + 2].value;
         return new Opt(e);
       }
     },
-    new Action() { // [23] stmt =  id_use ASSIGN expr SEMI
+    new Action() { // [41] stmt =  id_use ASSIGN expr SEMI
       public Symbol reduce(Symbol[] _symbols, int offset) {
         final IdUse a = (IdUse) _symbols[offset + 1].value;
         final Symbol ASSIGN = _symbols[offset + 2];
@@ -236,22 +373,50 @@ public class LangParser extends beaver.Parser {
         return new Assign(a,b);
       }
     },
+    new Action() { // [42] primary =  id_use LPAREN arg_list RPAREN
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final IdUse id = (IdUse) _symbols[offset + 1].value;
+        final Symbol LPAREN = _symbols[offset + 2];
+        final List args = (List) _symbols[offset + 3].value;
+        final Symbol RPAREN = _symbols[offset + 4];
+        return new Call(id, args);
+      }
+    },
+    new Action() { // [43] arg_list =  arg_list COMMA expr
+      public Symbol reduce(Symbol[] _symbols, int offset) {
+        final List as = (List) _symbols[offset + 1].value;
+        final Symbol COMMA = _symbols[offset + 2];
+        final Expr e = (Expr) _symbols[offset + 3].value;
+        return as.add(new Arg(e));
+      }
+    },
   };
 
   static final ParsingTables PARSING_TABLES = new ParsingTables(
-    "U9p5cBrk4q4Gn#VkxDWEXE#FG1BE4CT9eA50GbIy00sYeAUYGk89Wf0G1IKFW6Xu0nean2i" +
-    "WKL1G8O6IE2O9#I8GOFdjxSKuZcNlB98PwpSxUtV$czsxlTESHGgNfI2nbAGe5Hanyt984Z" +
-    "aY1#IOd91HEIqrIULu7bkRa9CY1fCBR9kKUkPdCz$RXlhixsPblSJyPaPQpIzz7XdMIynFX" +
-    "uljpqEpOtRKYGwg5NirXpqr8VVdH$Uuf#PxzxYd7VKUqjzpRtUFUzef6SEVbJFcctUUBREb" +
-    "6ncQJRFfl6qzRLoRHThc8#UyDI7hOACLLhqrw$eypEOyir6PMTEdCL$tHtqrgsRLUTjwQbR" +
-    "CYlEszTGicsNVOrkQBwrmoblaLeukJzCqdRUjfqthScHvDleViyzc0ZG1rq0kwjEO9RFal6" +
-    "qzDGtJSDwsdfh5WB4jc0NdQIEUxmcgXIhlaocOfZUPFPDZl9zgz58NPrL5AdMye7BxsxpfQ" +
-    "QugqPd40Hh6fjS4vAa4Q1YP97bSugtiSOwW#QWLUpLIyjI4t9#GF26QOVyn$LEUo5u5QjgY" +
-    "37dd2Rgd0NaIRPR0F27he3KsAUirYZmnNqm5fIOaJyXyGgxreDPRo7ooaIdp36fT3qeJSWq" +
-    "6zPp#XtS8Q#$I0yd$at2LrnMu0NVX8Jo5b$0Mg6QY1FWoYgx2JRW3Z#0Pl89tG4qLbw0Ar#" +
-    "0Mt8F7y1nUmtlWIo6fG0skmssu3q$W1Ro13y0tMs44PlEnVfp3pRdfV8PFk$ssxVEm2CssR" +
-    "OsyNUiuTXlMT$kaY3lFbnzdQyLYvtQsbRiTRw#jllhpj55gmeXgCA8gZAa28$enbM44CNLY" +
-    "B7MntuP3j17rdwq8NJiEQRO$fevCg24bwwV4AQkYbiK5cVa3VaIAaG==");
+    "U9pjcajmL4KKXi$CdSda0IH00CbZCXbCI49G4V41AWeeA2ehBLrebGkhTEN2XGiNiNJbmeK" +
+    "B5rfbkN3fmeLMMMMLvSgbfLKeGL0ql8B4YBn416p$xhvzStgwPwRd6iP8SRg#qztddlzsJz" +
+    "$7p9qPei8avIXB1SfJ6oqMUsa9TL547RIC#cY0YhISRg0Lj9c6g9jkHsGjmOI0wrSPQrN6C" +
+    "29plGsMLjgje8NkK1btAd#NybfpJwAzDsbjLRhMf7zVqhe$QMsBMzkJo0xCxMysamVLNd8i" +
+    "iekr7oPjEyKL5dsCmgmzC8#Pk2mkIszwrRAitYLdknDnR57ZSwFE5FhMneSHV$dRDJKN$Us" +
+    "QjZHuIdFx$jFVhcabMWNV2tfKVwKdPxMuO8tpXpEo4t4opdECDuNMq22L7SqvSKvwZV6#76" +
+    "Otrfk9nrAS1ywwXTXDcE$PX154rjCOtKoZj8x6wunpI$WuuWp7UBiucjEoo5gtJOGNdSSql" +
+    "tECjqlLrrFpVAEDrjnEqQQuZhquLLbKucrCynl7UBlKdLk8BM2Dc1MpqckCz#Mm$gzrThh5" +
+    "4xixT4Pi71nJVIJrqQnwJBajuBM#hi4Hd14pqckCz#KmUo1uHdFxE2bEIgyntfV3#hyu6Kx" +
+    "4iPJh9ave3UeW4zCSu#tYQ8vpZBUBepd6CTukZkOentYxE2$eeR3NRLcQy#q8ntYxE9h37E" +
+    "DDyNyEKU$RKmaZGPEJcfyJmZK$9OHh3YM4QtvC2DA87pZ6cr9ZtGucX8rpG1oGNcEyBuVPx" +
+    "f0zLzYZSVr8k4HyRzT1clrYl$GQutqvh3yPllz4iq$iarvZl2#7MPfhxZkEyNPnDDycTHlE" +
+    "b1AUnkNvCW9A#EGxZC$iFPX57vx9Y#evjeHpIKM4aC$gOCpAQBDwhAtoo#hvNaTTty$oavR" +
+    "IvNnRF2scIiQP6xtctB1zrDNKDyg6vTaQYk3pSQ#jIjOAgqVEzYgwHZ8ycgXnFUMQD4uQpS" +
+    "hmEVshSJBoJ90hGItLTBISkgr#ccEQqVEJPmyLg1M#dJfe4Isc9TH9NRIKbitBtFBrPkBPH" +
+    "vhpe69kOPfQQr1x7ChFrpZLrpf4mw$kfXtJZBvRwMFRlBc5sFz9Cn$NZtrtZsEH6mkPs$NZ" +
+    "SsrhhjhzkcdlMUdMW2AjeKAe9iszQW5hvk6OXcd#gpL8CxThJNErrgr9zv3uFIlq6asjMSZ" +
+    "tn6PTSycwuKbrpwkaxiKNuky8v2yiydVdvy5hu5tm2VW6J15bCW1vcKrW3tW2l0xU1v#1lM" +
+    "2MA1k18jW27WSlWZV01#1pC0bE4qKTO0Xi1K#1by2R07dH5#0WE4#KwmHuiivj1q#3by5Ru" +
+    "4Fm9K1UxY9HlXki1pl1i#0Ly3Ru220lVmHS8MfP1JQ0tU0vC07U0H#3hy0qG5vXDTW8y5eB" +
+    "o2lWjHRU0v#2h#ErEpG1Dw4NzJ2OCdqMFmgEWnCiDXtNPppvPx7hIBPHj$Djw7Unl4lnzpj" +
+    "OQngCOpCiL$vQgd#79FKRssOW$xkm0#og75UU3#39odYyxHbVl16mZnSgnbhODav3k2hNWH" +
+    "5yZYYX7a8zZ7eOzI0OGzOQVBOe8ZO61a0lw0FzSRi7b94h$vjILfeiZaiKVrEKHLwKq0kAO" +
+    "C23YPULLkupXtrcLTqBHX4V$mTn2TZE");
 
   public LangParser() {
     super(PARSING_TABLES);

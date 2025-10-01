@@ -35,7 +35,11 @@
 %typeof vardecl_opt   = "Opt";
 
 %typeof expr          = "Expr";
+%typeof add           = "Expr";
+%typeof mul           = "Expr";
+%typeof unary         = "Expr";
 %typeof primary       = "Expr";
+%typeof arg_list      = "List";
 
 %goal program;
 
@@ -89,14 +93,46 @@ vardecl_opt =
 ;
 
 // ---------------- Expressions ----------------
-expr = primary;
-
-primary =
-  NUMERAL.a       {: return new Numeral(a); :}
-  | id_use.a      {: return new IdUse(a)  ; :}
+expr =
+    add.a                         {: return a; :}
+  | add.a EQ add.b                {: return new Binary(a, b, "=="); :}
+  | add.a NE add.b                {: return new Binary(a, b, "!="); :}
+  | add.a LT add.b                {: return new Binary(a, b, "<");  :}
+  | add.a LE add.b                {: return new Binary(a, b, "<="); :}
+  | add.a GT add.b                {: return new Binary(a, b, ">");  :}
+  | add.a GE add.b                {: return new Binary(a, b, ">="); :}
 ;
 
+add =
+    add.a PLUS mul.m              {: return new Binary(a, m, "+"); :}
+  | add.a MINUS mul.m             {: return new Binary(a, m, "-"); :}
+  | mul.m                         {: return m; :}
+;
 
+mul =
+    mul.m STAR unary.u            {: return new Binary(m, u, "*"); :}
+  | mul.m SLASH unary.u           {: return new Binary(m, u, "/"); :}
+  | mul.m MOD unary.u             {: return new Binary(m, u, "%"); :}
+  | unary.u                       {: return u; :}
+;
+
+unary =
+    MINUS unary.u                 {: return new Unary(u, "-"); :}
+  | primary                       {: return primary; :}
+;
+
+primary =
+    NUMERAL.a                              {: return new Numeral(a); :}
+  | id_use.id                              {: return new IdUse(id); :}
+  | id_use.id LPAREN arg_list.args RPAREN  {: return new Call(id, args); :}
+  | LPAREN expr.e RPAREN                   {: return e; :}
+;
+
+arg_list =
+    /* empty */                   {: return new List(); :}
+  | expr.e                        {: return new List().add(new Arg(e)); :}
+  | arg_list.as COMMA expr.e      {: return as.add(new Arg(e)); :}
+;
 
 id_use  = ID.id   {: return new  IdUse(id);   :} ;
 id_decl = ID.id   {: return new  IdDecl(id);  :} ;

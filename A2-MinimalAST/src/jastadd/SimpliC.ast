@@ -30,3 +30,6 @@ IdUse   : Expr ::= <ID:String>;
 
 Call   : Expr ::= Callee:IdUse Arg*;   // param is a expr list
 Arg    ::= Expr;
+
+Unary  : Expr ::= Expr <OP:String>;
+Binary : Expr ::= Left:Expr Right:Expr <OP:String>;
