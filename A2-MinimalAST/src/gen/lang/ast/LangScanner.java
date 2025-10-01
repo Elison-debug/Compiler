@@ -751,7 +751,7 @@ public final class LangScanner extends beaver.Scanner {
             // fall through
           case 37: break;
           case 11:
-            { return sym(Terminals.INT);
+            { return sym(Terminals.NUMERAL);
             }
             // fall through
           case 38: break;

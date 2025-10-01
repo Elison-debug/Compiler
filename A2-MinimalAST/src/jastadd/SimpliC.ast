@@ -7,11 +7,21 @@
 
 Program ::= Function*;
 
-Function::= IdDecl Param Block;
+Function::= IdDecl Param* Block;
 Block ::= Stmt*;
-Stmt ::= ; 
+
 
 
 /*** declarations ***/
 IdDecl ::= <ID:String>;
 Param  ::= IdDecl;
+abstract Stmt;
+
+/*** statement ***/
+Assign  : Stmt ::= IdUse Expr;
+
+
+/*** Expressions ***/
+abstract Expr;
+Numeral : Expr ::= <NUMERAL>;
+IdUse   : Expr ::= <ID:String>;

@@ -29,7 +29,7 @@ import lang.ast.LangParser.SyntaxError;
 // macros
 WhiteSpace = [ ] | \t | \f | \n | \r
 ID = [a-zA-Z]+
-INT = [0-9]+
+Numeral = [0-9]+
 %%
 
 // discard whitespace information
@@ -71,7 +71,7 @@ INT = [0-9]+
 
 /* literals & identifiers */
 {ID}          { return sym(Terminals.ID);  }
-{INT}         { return sym(Terminals.INT); }
+{Numeral}     { return sym(Terminals.NUMERAL); }
 
 <<EOF>>       { return sym(Terminals.EOF); }
 
